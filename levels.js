@@ -3,7 +3,7 @@
 (function () {
   var host = document.createElement("div"); host.id = "lvhost"; host.hidden = true; document.body.appendChild(host);
   var RT = host.attachShadow({ mode: "open" });
-  RT.innerHTML = "<style>" + '\n:host([hidden]){display:none!important}:host{all:initial;display:block;font-family:"Noto Sans Malayalam",system-ui,sans-serif;color:#1c2b2a;line-height:1.5;-webkit-font-smoothing:antialiased}\n*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}\n:host{--teal:#0e5a57;--teal2:#0a3f3d;--teal3:#14a38b;--paper:#fbf5e6;--card:#fffdf7;--ink:#1c2b2a;--mut:#667a78;--line:#eadfc4;--gold:#f4a300;--gold2:#c77f00;--ok:#1f9d55;--bad:#d64545}\n.root{min-height:100vh;background:var(--paper);background-image:radial-gradient(600px 300px at 100% 0,rgba(20,163,139,.10),transparent 70%),radial-gradient(500px 300px at 0 100%,rgba(244,163,0,.10),transparent 70%);user-select:none;-webkit-user-select:none}\nbutton{font:inherit;cursor:pointer;touch-action:manipulation}\n[hidden]{display:none!important}\nh2{font-family:"Baloo Chettan 2","Noto Sans Malayalam",sans-serif;margin:0 0 10px;color:var(--teal2)}\n.screen{display:none;max-width:560px;margin:0 auto;padding:0 16px 48px}\n.screen.on{display:block;animation:fade .25s}\n@keyframes fade{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:none}}\n/* ഹീറോ / ടോപ് ബാർ */\n.hdr{margin:0 -16px 14px;padding:14px 18px 20px;background:linear-gradient(160deg,var(--teal),var(--teal2));color:#fff;border-radius:0 0 30px 30px;box-shadow:0 14px 30px rgba(10,63,61,.25)}\n.hdr .row{display:flex;align-items:center;justify-content:space-between;gap:10px}\n.hdr h1{font-family:"Baloo Chettan 2",sans-serif;font-size:1.55rem;line-height:1.25;margin:12px 0 4px;font-weight:800}\n.hdr .sub{color:#cfeee7;font-size:.95rem}\n.hdr .arb{font-size:1.5rem;color:var(--gold);margin-top:2px}\n.ico{width:42px;height:42px;border-radius:14px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:1.25rem;display:grid;place-items:center}\n.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -16px 12px;padding:10px 14px;background:linear-gradient(160deg,var(--teal),var(--teal2));color:#fff;position:sticky;top:0;z-index:5}\n.bar b{font-family:"Baloo Chettan 2",sans-serif;font-size:1.1rem}\n#tm{font-size:.9rem;color:var(--gold);min-width:60px;text-align:center;font-weight:700}\n.prog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.9rem;color:#d6efe9}\n.pbar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}\n.pbar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .5s}\n.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 8px 20px rgba(48,40,10,.07)}\nlabel{display:block;font-size:.85rem;color:var(--mut);margin:8px 0 4px;font-weight:600}\n.pw{position:relative}.pw input{padding-right:52px}\n.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:10px;background:transparent;font-size:1.2rem}\ninput[type=text],input[type=password],input:not([type]){width:100%;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:1.05rem;font-family:inherit;user-select:text;-webkit-user-select:text}\ninput:focus{outline:0;border-color:var(--teal3)}\n.btn{display:block;width:100%;padding:13px 18px;border-radius:16px;border:2px solid var(--teal);background:var(--teal);color:#fff;font-family:"Baloo Chettan 2","Noto Sans Malayalam",sans-serif;font-size:1.05rem;font-weight:700;margin-top:12px;text-align:center}\n.btn:active{transform:translateY(2px)}\n.btn.gold{background:var(--gold);border-color:var(--gold);color:#3a2500;box-shadow:0 4px 0 var(--gold2)}\n.btn.gold:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold2)}\n.btn.ghost{background:transparent;color:var(--teal)}\n.btn.sm{display:inline-block;width:auto;padding:7px 14px;font-size:.9rem;margin-top:10px;border-radius:12px}\nh3.sec{font-family:"Baloo Chettan 2",sans-serif;color:var(--teal2);margin:18px 0 8px;font-size:1.2rem}\n/* ലെവൽ ടൈലുകൾ */\n.lvgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.lv{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;min-height:66px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;box-shadow:0 3px 0 var(--line)}\n.lv:last-child:nth-child(odd){grid-column:1/-1}\n.lv b{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#f0e8d0;font-size:1.1rem}\n.lv span{font-size:.88rem;font-weight:700;line-height:1.3}\n.lv.cur{background:linear-gradient(135deg,#fff7df,#ffedb8);border-color:var(--gold);box-shadow:0 3px 0 var(--gold2)}\n.lv.cur b{background:var(--gold);color:#3a2500}\n.lv.dn{background:#e4f6ea;border-color:#9bd9b4;box-shadow:0 3px 0 #9bd9b4}.lv.dn b{background:var(--ok);color:#fff}\n.lv.op b{background:#d9ecff}\n.lv span small{display:block;font-weight:600;color:#667a78;font-size:.75rem}\n.mb{display:block;height:6px;border-radius:9px;background:#eadfc4;margin-top:3px;overflow:hidden}.mb u{display:block;height:100%;border-radius:9px}\n.dash{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 8px 20px rgba(48,40,10,.07)}\n.ringbox{text-align:center;flex:none}.rl b{display:block;font-family:"Baloo Chettan 2",sans-serif;font-size:1.15rem;color:var(--teal2);line-height:1.1}.rl small{color:var(--mut);font-size:.75rem}\n.chart{flex:1;min-width:0}.ct{font-size:.78rem;color:var(--mut);font-weight:700;margin-bottom:4px}\n.bars{display:flex;align-items:flex-end;gap:4px;height:92px;border-bottom:2px solid var(--line)}\n.bar1{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;background:none;border:0;padding:0}\n.bar1 i{display:block;width:100%;max-width:16px;border-radius:5px 5px 0 0;transition:height .5s}\n.bar1 em{font-style:normal;font-size:.62rem;color:var(--mut);margin-top:2px}\n.leg{display:flex;gap:8px;font-size:.62rem;color:var(--mut);margin-top:6px;flex-wrap:wrap}.leg u{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:3px}\n.btn.weak{background:#fff0ee;border-color:#ef5b4c;color:#a62f2f;text-align:left;font-size:.95rem}.btn.weak small{display:block;font-weight:600;color:#667a78}\n#lvt{font-family:"Baloo Chettan 2",sans-serif;font-weight:800;font-size:1.1rem}\n.dots{display:flex;gap:8px;justify-content:center;margin:4px 0}\n.dots i{width:16px;height:16px;border-radius:50%;background:#e6dcc0;transition:background .25s}\n.dots i.on{background:var(--ok);box-shadow:0 0 10px rgba(31,157,85,.6)}\n.cnt{text-align:center;font-size:.78rem;color:var(--mut);margin-bottom:10px}\n#prompt{text-align:center}\n.ml{font-size:1.15rem;font-weight:600;line-height:1.5}\n.ar{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif}\n.big{font-size:3.4rem;line-height:1.6;color:var(--teal)}\n.tiles{display:flex;gap:10px;justify-content:center;direction:rtl;flex-wrap:wrap}\n.tile{background:#fff;border-radius:14px;padding:4px 16px;font-size:2.6rem;line-height:1.7;border:2px solid var(--line)}\n.tile.hl{border-color:var(--gold);background:#fff3c8}\n.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n.opts.row{display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:center}\n.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;min-height:78px;padding:6px 10px;font-size:1.2rem;box-shadow:0 4px 0 var(--line);transition:transform .1s}\n.opt.ar{font-size:2.5rem;line-height:1.7}\n.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}\n.opt.ok,.tile.ok,.gap.ok{background:var(--ok)!important;color:#fff;border-color:#157a42;animation:pop .3s}\n.opt.bad,.tile.bad,.gap.bad{background:var(--bad)!important;color:#fff;border-color:#a62f2f;animation:shake .3s}\n.opt.sel,.tile.sel{border-color:var(--gold);background:#fff3c8}\n@keyframes pop{50%{transform:scale(1.07)}}\n@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}\n.multi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}\n.multi .opt{min-height:70px;font-size:2.2rem;padding:0}\n.gaprow{display:flex;direction:rtl;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;margin-top:6px}\n.gap{width:38px;height:70px;border-radius:12px;border:2px dashed var(--gold);background:#fff8e1;color:#fff;font-size:2rem;display:flex;align-items:center;justify-content:center}\n.gaprow .tile{font-size:2.4rem;padding:2px 8px}\n@media(max-width:430px){.gaprow .tile{font-size:1.9rem;padding:2px 4px}.gap{width:26px;height:58px}.big{font-size:3rem}}\n.acts{display:flex;gap:10px;margin-top:6px}.acts .btn{margin-top:8px}\n.dwrap{position:relative;margin:6px auto;border-radius:20px;background:#2a3942;border:3px solid var(--line);overflow:hidden;touch-action:none}\n.dwrap canvas{position:absolute;left:0;top:0;touch-action:none}\n.dwrap.ok{border-color:var(--ok)}.dwrap.bad{border-color:var(--bad)}\n.mask{position:fixed;inset:0;background:rgba(10,30,30,.6);display:none;align-items:center;justify-content:center;z-index:9;padding:18px}\n.mask.on{display:flex}\n.box{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px;width:100%;max-width:420px;text-align:center;max-height:90vh;overflow:auto;animation:pop .35s;box-shadow:0 20px 50px rgba(0,0,0,.3)}\n.row3{display:flex;align-items:center;gap:10px;background:#f6efd8;border-radius:14px;padding:10px 12px;margin:8px 0;text-align:left}\n.row3 b{font-size:1.6rem}.row3 span{flex:1;font-weight:700}.row3 em{font-style:normal;color:var(--gold2);font-weight:700}\n#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;display:none;z-index:40;max-width:90%;text-align:center}\n#cert{width:100%;border-radius:12px;background:#fff;box-shadow:0 8px 24px #0004}\n.chk{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:1rem;color:var(--ink)}\n.chk input{width:22px;height:22px}\n#mum{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,63,61,.9)}\n#mum.on{display:flex}\n#mum .mt{font-size:min(30vw,150px);line-height:1.6;background:linear-gradient(180deg,#fff3b0,#ffd166 45%,#f4a300);-webkit-background-clip:text;background-clip:text;color:transparent;animation:mpop .7s cubic-bezier(.2,1.4,.4,1)}\n#mum .ms{font-size:1.25rem;font-weight:700;color:#fff;animation:fade .6s .35s both}\n#fx{position:fixed;inset:0;width:100%;height:100%;z-index:31;pointer-events:none}\n@keyframes mpop{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}\n' + "</style>" + '<div class="root">\n<section id="home" class="screen on">\n  <div class="hdr"><div class="row"><button class="ico" id="lvExit" aria-label="തിരികെ">‹</button><button class="ico" id="trophyBtn" aria-label="ലീഡർബോർഡ്">🏆</button></div>\n    <h1>ലെവൽ ഗെയിം &amp; മത്സരം</h1><div class="sub">11 ലെവലുകൾ • ഹറക്കത്ത് • മദ്ദ് • ശദ്ദ് • വാക്കുകൾ</div><div class="arb ar" dir="rtl">تَعَلَّمِ الْعَرَبِيَّة</div>\n    <div class="prog"><div class="pbar"><i id="pfill"></i></div><span id="ptxt"></span></div></div>\n  <div class="card">\n    <h2>🏁 മത്സരം</h2>\n    <label>കോഡ്</label>\n    <div class="pw"><input id="code" type="password" placeholder="കോഡ് നൽകുക" autocapitalize="characters" autocomplete="new-password" spellcheck="false"><button type="button" class="eye" id="eye" aria-label="കോഡ് കാണിക്കുക">👁</button></div>\n    <label>പേര്</label>\n    <input id="pname" type="text" placeholder="നിങ്ങളുടെ പേര്" autocomplete="off">\n    <button class="btn gold" id="startComp">🏁 കോമ്പറ്റീഷൻ തുടങ്ങാം</button>\n  </div>\n  <button class="btn" id="startNormal">▶ സാധാരണ കളി (കോഡ് വേണ്ട)</button>\n  <button class="btn ghost" id="cont" hidden></button>\n  <h3 class="sec">നിങ്ങളുടെ സ്കോർ</h3><div id="dashBox"></div><button class="btn weak" id="weak" hidden></button>\n  <h3 class="sec">ലെവലുകൾ</h3>\n  <div id="lvgrid" class="lvgrid"></div>\n</section>\n<section id="game" class="screen">\n  <div class="bar"><button class="ico" id="back" aria-label="തിരികെ">←</button><div id="lvt"></div><div id="tm"></div><button class="ico" id="trophy2" aria-label="ലീഡർബോർഡ്">🏆</button></div>\n  <div class="dots" id="dots"></div>\n  <div class="cnt" id="cnt"></div>\n  <div id="prompt" class="card"></div>\n  <div id="ans"></div>\n  <div id="acts" class="acts"></div>\n</section>\n<section id="fin" class="screen">\n  <div class="bar"><button class="ico" id="finHome" aria-label="ഹോം">⌂</button><div id="lvt2" style="font-family:\'Baloo Chettan 2\',sans-serif;font-weight:800">🎉 അഭിനന്ദനങ്ങൾ!</div><span style="width:42px"></span></div>\n  <div class="card">\n    <label>സർട്ടിഫിക്കറ്റിലെ പേര്</label>\n    <input id="certName" type="text" placeholder="നിങ്ങളുടെ പേര്" autocomplete="off">\n    <label class="chk" id="hideWrap"><input type="checkbox" id="hideRank"> Hide Rank (റാങ്ക് മറയ്ക്കുക)</label>\n  </div>\n  <canvas id="cert"></canvas>\n  <button class="btn gold" id="dl">⬇ സർട്ടിഫിക്കറ്റ് ഡൗൺലോഡ്</button>\n  <button class="btn" id="wa" style="background:#25d366;border-color:#25d366;color:#052">🟢 WhatsApp ൽ ഷെയർ ചെയ്യുക</button>\n  <button class="btn ghost" id="finBoard">🏆 ലീഡർബോർഡ്</button>\n</section>\n<div id="mum"><div class="mt ar">مُمْتَاز</div><div class="ms">ലെവൽ പൂർത്തിയായി!</div></div>\n<canvas id="fx"></canvas>\n<div class="mask" id="mask"><div class="box" id="box"></div></div>\n<div id="toast"></div>\n</div>';
+  RT.innerHTML = "<style>" + '\n:host([hidden]){display:none!important}:host{all:initial;display:block;font-family:"Noto Sans Malayalam",system-ui,sans-serif;color:#1c2b2a;line-height:1.5;-webkit-font-smoothing:antialiased}\n*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}\n:host{--teal:#0e5a57;--teal2:#0a3f3d;--teal3:#14a38b;--paper:#fbf5e6;--card:#fffdf7;--ink:#1c2b2a;--mut:#667a78;--line:#eadfc4;--gold:#f4a300;--gold2:#c77f00;--ok:#1f9d55;--bad:#d64545}\n.root{min-height:100vh;background:var(--paper);background-image:radial-gradient(600px 300px at 100% 0,rgba(20,163,139,.10),transparent 70%),radial-gradient(500px 300px at 0 100%,rgba(244,163,0,.10),transparent 70%);user-select:none;-webkit-user-select:none}\nbutton{font:inherit;cursor:pointer;touch-action:manipulation}\n[hidden]{display:none!important}\nh2{font-family:"Baloo Chettan 2","Noto Sans Malayalam",sans-serif;margin:0 0 10px;color:var(--teal2)}\n.screen{display:none;max-width:560px;margin:0 auto;padding:0 16px 48px}\n.screen.on{display:block;animation:fade .25s}\n@keyframes fade{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:none}}\n/* ഹീറോ / ടോപ് ബാർ */\n.hdr{margin:0 -16px 14px;padding:14px 18px 20px;background:linear-gradient(160deg,var(--teal),var(--teal2));color:#fff;border-radius:0 0 30px 30px;box-shadow:0 14px 30px rgba(10,63,61,.25)}\n.hdr .row{display:flex;align-items:center;justify-content:space-between;gap:10px}\n.hdr h1{font-family:"Baloo Chettan 2",sans-serif;font-size:1.55rem;line-height:1.25;margin:12px 0 4px;font-weight:800}\n.hdr .sub{color:#cfeee7;font-size:.95rem}\n.hdr .arb{font-size:1.5rem;color:var(--gold);margin-top:2px}\n.ico{width:42px;height:42px;border-radius:14px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:1.25rem;display:grid;place-items:center}\n.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -16px 12px;padding:10px 14px;background:linear-gradient(160deg,var(--teal),var(--teal2));color:#fff;position:sticky;top:0;z-index:5}\n.bar b{font-family:"Baloo Chettan 2",sans-serif;font-size:1.1rem}\n#tm{font-size:.9rem;color:var(--gold);min-width:60px;text-align:center;font-weight:700}\n.prog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.9rem;color:#d6efe9}\n.pbar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}\n.pbar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .5s}\n.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 8px 20px rgba(48,40,10,.07)}\nlabel{display:block;font-size:.85rem;color:var(--mut);margin:8px 0 4px;font-weight:600}\n.pw{position:relative}.pw input{padding-right:52px}\n.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:10px;background:transparent;font-size:1.2rem}\ninput[type=text],input[type=password],input:not([type]){width:100%;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:1.05rem;font-family:inherit;user-select:text;-webkit-user-select:text}\ninput:focus{outline:0;border-color:var(--teal3)}\n.btn{display:block;width:100%;padding:13px 18px;border-radius:16px;border:2px solid var(--teal);background:var(--teal);color:#fff;font-family:"Baloo Chettan 2","Noto Sans Malayalam",sans-serif;font-size:1.05rem;font-weight:700;margin-top:12px;text-align:center}\n.btn:active{transform:translateY(2px)}\n.btn.gold{background:var(--gold);border-color:var(--gold);color:#3a2500;box-shadow:0 4px 0 var(--gold2)}\n.btn.gold:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold2)}\n.btn.ghost{background:transparent;color:var(--teal)}\n.btn.sm{display:inline-block;width:auto;padding:7px 14px;font-size:.9rem;margin-top:10px;border-radius:12px}\n.grow{display:grid;grid-template-columns:44px 1fr 74px;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}\n.grow .ar{font-size:32px;line-height:1.2;text-align:center}.grow small{display:block;color:var(--mut);font-size:12px;line-height:1.3}\n.grow .ex{font-size:30px;text-align:center}.grow .no{color:#d64545;font-size:13px;text-align:center}\n.gnote{font-size:13px;color:var(--mut);text-align:left;margin:8px 0}\nh3.sec{font-family:"Baloo Chettan 2",sans-serif;color:var(--teal2);margin:18px 0 8px;font-size:1.2rem}\n/* ലെവൽ ടൈലുകൾ */\n.lvgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.lv{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;min-height:66px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;box-shadow:0 3px 0 var(--line)}\n.lv:last-child:nth-child(odd){grid-column:1/-1}\n.lv b{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#f0e8d0;font-size:1.1rem}\n.lv span{font-size:.88rem;font-weight:700;line-height:1.3}\n.lv.cur{background:linear-gradient(135deg,#fff7df,#ffedb8);border-color:var(--gold);box-shadow:0 3px 0 var(--gold2)}\n.lv.cur b{background:var(--gold);color:#3a2500}\n.lv.dn{background:#e4f6ea;border-color:#9bd9b4;box-shadow:0 3px 0 #9bd9b4}.lv.dn b{background:var(--ok);color:#fff}\n.lv.op b{background:#d9ecff}\n.lv span small{display:block;font-weight:600;color:#667a78;font-size:.75rem}\n.mb{display:block;height:6px;border-radius:9px;background:#eadfc4;margin-top:3px;overflow:hidden}.mb u{display:block;height:100%;border-radius:9px}\n.dash{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 8px 20px rgba(48,40,10,.07)}\n.ringbox{text-align:center;flex:none}.rl b{display:block;font-family:"Baloo Chettan 2",sans-serif;font-size:1.15rem;color:var(--teal2);line-height:1.1}.rl small{color:var(--mut);font-size:.75rem}\n.chart{flex:1;min-width:0}.ct{font-size:.78rem;color:var(--mut);font-weight:700;margin-bottom:4px}\n.bars{display:flex;align-items:flex-end;gap:4px;height:92px;border-bottom:2px solid var(--line)}\n.bar1{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;background:none;border:0;padding:0}\n.bar1 i{display:block;width:100%;max-width:16px;border-radius:5px 5px 0 0;transition:height .5s}\n.bar1 em{font-style:normal;font-size:.62rem;color:var(--mut);margin-top:2px}\n.leg{display:flex;gap:8px;font-size:.62rem;color:var(--mut);margin-top:6px;flex-wrap:wrap}.leg u{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:3px}\n.btn.weak{background:#fff0ee;border-color:#ef5b4c;color:#a62f2f;text-align:left;font-size:.95rem}.btn.weak small{display:block;font-weight:600;color:#667a78}\n#lvt{font-family:"Baloo Chettan 2",sans-serif;font-weight:800;font-size:1.1rem}\n.dots{display:flex;gap:8px;justify-content:center;margin:4px 0}\n.dots i{width:16px;height:16px;border-radius:50%;background:#e6dcc0;transition:background .25s}\n.dots i.on{background:var(--ok);box-shadow:0 0 10px rgba(31,157,85,.6)}\n.cnt{text-align:center;font-size:.78rem;color:var(--mut);margin-bottom:10px}\n#prompt{text-align:center}\n.ml{font-size:1.15rem;font-weight:600;line-height:1.5}\n.ar{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif}\n.big{font-size:3.4rem;line-height:1.6;color:var(--teal)}\n.tiles{display:flex;gap:10px;justify-content:center;direction:rtl;flex-wrap:wrap}\n.tile{background:#fff;border-radius:14px;padding:4px 16px;font-size:2.6rem;line-height:1.7;border:2px solid var(--line)}\n.tile.hl{border-color:var(--gold);background:#fff3c8}\n.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n.opts.row{display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:center}\n.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;min-height:78px;padding:6px 10px;font-size:1.2rem;box-shadow:0 4px 0 var(--line);transition:transform .1s}\n.opt.ar{font-size:2.5rem;line-height:1.7}\n.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}\n.opt.ok,.tile.ok,.gap.ok{background:var(--ok)!important;color:#fff;border-color:#157a42;animation:pop .3s}\n.opt.bad,.tile.bad,.gap.bad{background:var(--bad)!important;color:#fff;border-color:#a62f2f;animation:shake .3s}\n.opt.sel,.tile.sel{border-color:var(--gold);background:#fff3c8}\n@keyframes pop{50%{transform:scale(1.07)}}\n@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}\n.multi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}\n.multi .opt{min-height:70px;font-size:2.2rem;padding:0}\n.gaprow{display:flex;direction:rtl;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;margin-top:6px}\n.gap{width:38px;height:70px;border-radius:12px;border:2px dashed var(--gold);background:#fff8e1;color:#fff;font-size:2rem;display:flex;align-items:center;justify-content:center}\n.gaprow .tile{font-size:2.4rem;padding:2px 8px}\n@media(max-width:430px){.gaprow .tile{font-size:1.9rem;padding:2px 4px}.gap{width:26px;height:58px}.big{font-size:3rem}}\n.acts{display:flex;gap:10px;margin-top:6px}.acts .btn{margin-top:8px}\n.dwrap{position:relative;margin:6px auto;border-radius:20px;background:#2a3942;border:3px solid var(--line);overflow:hidden;touch-action:none}\n.dwrap canvas{position:absolute;left:0;top:0;touch-action:none}\n.dwrap.ok{border-color:var(--ok)}.dwrap.bad{border-color:var(--bad)}\n.mask{position:fixed;inset:0;background:rgba(10,30,30,.6);display:none;align-items:center;justify-content:center;z-index:9;padding:18px}\n.mask.on{display:flex}\n.box{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px;width:100%;max-width:420px;text-align:center;max-height:90vh;overflow:auto;animation:pop .35s;box-shadow:0 20px 50px rgba(0,0,0,.3)}\n.row3{display:flex;align-items:center;gap:10px;background:#f6efd8;border-radius:14px;padding:10px 12px;margin:8px 0;text-align:left}\n.row3 b{font-size:1.6rem}.row3 span{flex:1;font-weight:700}.row3 em{font-style:normal;color:var(--gold2);font-weight:700}\n#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;display:none;z-index:40;max-width:90%;text-align:center}\n#cert{width:100%;border-radius:12px;background:#fff;box-shadow:0 8px 24px #0004}\n.chk{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:1rem;color:var(--ink)}\n.chk input{width:22px;height:22px}\n#mum{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,63,61,.9)}\n#mum.on{display:flex}\n#mum .mt{font-size:min(30vw,150px);line-height:1.6;background:linear-gradient(180deg,#fff3b0,#ffd166 45%,#f4a300);-webkit-background-clip:text;background-clip:text;color:transparent;animation:mpop .7s cubic-bezier(.2,1.4,.4,1)}\n#mum .ms{font-size:1.25rem;font-weight:700;color:#fff;animation:fade .6s .35s both}\n#fx{position:fixed;inset:0;width:100%;height:100%;z-index:31;pointer-events:none}\n@keyframes mpop{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}\n' + "</style>" + '<div class="root"><div id="netb" style="display:none;position:fixed;top:0;left:0;right:0;z-index:99;background:#b8820a;color:#fff;text-align:center;font-size:12px;padding:3px">📴 ഓഫ്‌ലൈൻ: സ്കോർ ഫോണിൽ സൂക്ഷിക്കും, നെറ്റ് വന്നാൽ ലീഡർബോർഡിൽ എത്തും</div>\n<section id="home" class="screen on">\n  <div class="hdr"><div class="row"><button class="ico" id="lvExit" aria-label="തിരികെ">‹</button><button class="ico" id="trophyBtn" aria-label="ലീഡർബോർഡ്">🏆</button></div>\n    <h1>ലെവൽ ഗെയിം &amp; മത്സരം</h1><div class="sub">12 ലെവലുകൾ • ഹറക്കത്ത് • മദ്ദ് • ശദ്ദ് • വാക്കുകൾ</div><div class="arb ar" dir="rtl">تَعَلَّمِ الْعَرَبِيَّة</div>\n    <div class="prog"><div class="pbar"><i id="pfill"></i></div><span id="ptxt"></span></div></div>\n  <div class="card">\n    <h2>🏁 മത്സരം</h2>\n    <label>കോഡ്</label>\n    <div class="pw"><input id="code" type="password" placeholder="കോഡ് നൽകുക" autocapitalize="characters" autocomplete="new-password" spellcheck="false"><button type="button" class="eye" id="eye" aria-label="കോഡ് കാണിക്കുക">👁</button></div>\n    <label>പേര്</label>\n    <input id="pname" type="text" placeholder="നിങ്ങളുടെ പേര്" autocomplete="off">\n    <button class="btn gold" id="startComp">🏁 കോമ്പറ്റീഷൻ തുടങ്ങാം</button>\n  </div>\n  <button class="btn" id="startNormal">▶ സാധാരണ കളി (കോഡ് വേണ്ട)</button>\n  <button class="btn ghost" id="guide">📖 അക്ഷരങ്ങളും ചേർത്തെഴുതലും (പാഠം)</button>\n  <button class="btn ghost" id="cont" hidden></button>\n  <h3 class="sec">നിങ്ങളുടെ സ്കോർ</h3><div id="dashBox"></div><button class="btn weak" id="weak" hidden></button>\n  <h3 class="sec">ലെവലുകൾ</h3>\n  <div id="lvgrid" class="lvgrid"></div>\n</section>\n<section id="game" class="screen">\n  <div class="bar"><button class="ico" id="back" aria-label="തിരികെ">←</button><div id="lvt"></div><div id="tm"></div><button class="ico" id="trophy2" aria-label="ലീഡർബോർഡ്">🏆</button></div>\n  <div class="dots" id="dots"></div>\n  <div class="cnt" id="cnt"></div>\n  <div id="prompt" class="card"></div>\n  <div id="ans"></div>\n  <div id="acts" class="acts"></div>\n</section>\n<section id="fin" class="screen">\n  <div class="bar"><button class="ico" id="finHome" aria-label="ഹോം">⌂</button><div id="lvt2" style="font-family:\'Baloo Chettan 2\',sans-serif;font-weight:800">🎉 അഭിനന്ദനങ്ങൾ!</div><span style="width:42px"></span></div>\n  <div class="card">\n    <label>സർട്ടിഫിക്കറ്റിലെ പേര്</label>\n    <input id="certName" type="text" placeholder="നിങ്ങളുടെ പേര്" autocomplete="off">\n    <label class="chk" id="hideWrap"><input type="checkbox" id="hideRank"> Hide Rank (റാങ്ക് മറയ്ക്കുക)</label>\n  </div>\n  <label>സർട്ടിഫിക്കറ്റ് ശൈലി</label><div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn sm" id="stM" type="button">✨ മോഡേൺ</button><button class="btn sm ghost" id="stC" type="button">📜 ക്ലാസിക്</button></div>\n  <canvas id="cert"></canvas>\n  <button class="btn gold" id="dl">⬇ സർട്ടിഫിക്കറ്റ് ഡൗൺലോഡ്</button>\n  <button class="btn" id="wa" style="background:#25d366;border-color:#25d366;color:#052">🟢 WhatsApp ൽ ഷെയർ ചെയ്യുക</button>\n  <button class="btn ghost" id="finBoard">🏆 ലീഡർബോർഡ്</button>\n</section>\n<div id="mum"><div class="mt ar">مُمْتَاز</div><div class="ms">ലെവൽ പൂർത്തിയായി!</div></div>\n<canvas id="fx"></canvas>\n<div class="mask" id="mask"><div class="box" id="box"></div></div>\n<div id="toast"></div>\n</div>';
   var inited = false;
 
 /* ================= CONFIG =================
@@ -28,7 +28,8 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';cl
 
 /* ================= DATA ================= */
 const FA='\u064E',KA='\u0650',DA='\u064F',SU='\u0652',SH='\u0651';
-const LET=[["ا","അലിഫ്","ألف"],["ب","ബാഅ്","باء"],["ت","താഅ്","تاء"],["ث","സാഅ്","ثاء"],["ج","ജീം","جيم"],["ح","ഹാഅ്","حاء"],["خ","ഖാഅ്","خاء"],["د","ദാൽ","دال"],["ذ","ധാൽ","ذال"],["ر","റാഅ്","راء"],["ز","സായ്","زاي"],["س","സീൻ","سين"],["ش","ശീൻ","شين"],["ص","സ്വാദ്","صاد"],["ض","ദ്വാദ്","ضاد"],["ط","ത്വാഅ്","طاء"],["ظ","ള്വാഅ്","ظاء"],["ع","ഐൻ","عين"],["غ","ഗൈൻ","غين"],["ف","ഫാഅ്","فاء"],["ق","ഖാഫ്","قاف"],["ك","കാഫ്","كاف"],["ل","ലാം","لام"],["م","മീം","ميم"],["ن","നൂൻ","نون"],["ه","ഹാഅ്","هاء"],["و","വാവ്","واو"],["ي","യാഅ്","ياء"]];
+const LET=[["ا","അലിഫ്","ألف"],["ب","ബാ","باء"],["ت","താ","تاء"],["ث","ഥാ","ثاء"],["ج","ജീം","جيم"],["ح","ഹാ","حاء","തൊണ്ടയുടെ നടുഭാഗത്ത് നിന്ന്"],["خ","ഖാ","خاء"],["د","ദാൽ","دال"],["ذ","ദാൽ","ذال","നാവിൽ നിന്നും വരുന്ന മൃദുവായ ദാൽ"],["ر","റാ","راء"],["ز","സാ (സായ്)","زاي"],["س","സീൻ","سين"],["ش","ഷീൻ","شين"],["ص","സ്വാദ്","صاد"],["ض","ള്വാദ്","ضاد"],["ط","ത്വാ","طاء"],["ظ","ള്വാ","ظاء"],["ع","ഐൻ","عين"],["غ","ഗൈൻ","غين"],["ف","ഫാ","فاء"],["ق","ഖാഫ്","قاف"],["ك","കാഫ്","كاف"],["ل","ലാം","لام"],["م","മീം","ميم"],["ن","നൂൻ","نون"],["ه","ഹാ","هاء","തൊണ്ടയുടെ അടിഭാഗത്ത് നിന്നുള്ളത്"],["و","വാവ്","واو"],["ي","യാ","ياء"]];
+const NOJOIN='ادذرزو'; // ശേഷം വരുന്ന അക്ഷരത്തോട് ചേർത്ത് എഴുതാൻ പറ്റാത്തവ (❌)
 const BASE=LET.slice(1);
 const HN={[FA]:'ഫത്ഹ്',[KA]:'കസ്‌റ്',[DA]:'ദമ്മ്',[SU]:'സുകൂൻ'};
 const U3=[['ب','ബ'],['ت','ത'],['ج','ജ'],['د','ദ'],['ر','ര'],['ش','ശ'],['ف','ഫ'],['ك','ക'],['ل','ല'],['م','മ'],['ن','ന'],['ه','ഹ'],['س','സ'],['ط','ട']];
@@ -67,13 +68,13 @@ function wordOpts(w,n=4){
 const LV=[null,
  {t:'അക്ഷരമാല',min:10},{t:'ഹറക്കത്ത് തിരിച്ചറിയൽ',min:6},{t:'ഹറക്കത്ത് വായന',min:8},{t:'മദ്ദ് അക്ഷരം',min:20},
  {t:'രണ്ടക്ഷര വാക്കുകൾ',min:8},{t:'ശദ്ദ് സ്ഥാനം',min:6},{t:'ശദ്ദ് അക്ഷരം',min:6},{t:'മദ്ദ് ഗ്യാപ്പ്',min:6},
- {t:'കൂട്ടിയെഴുത്ത്',min:4},{t:'വേർതിരിച്ചെഴുത്ത്',min:4},{t:'സമ്പൂർണ്ണ വാക്കുകൾ',min:8}];
-const STREAK=4;
-const LVI=[0,'ا','بَ','بِ','ـا','✍','بّ','جّ','⇄','🔗','✂','🏆'];
+ {t:'കൂട്ടിയെഴുത്ത്',min:4},{t:'വേർതിരിച്ചെഴുത്ത്',min:4},{t:'സമ്പൂർണ്ണ വാക്കുകൾ',min:8},{t:'മലയാളം → അറബി എഴുത്ത്',min:6}];
+const STREAK=4,QN=20; // ഓരോ ലെവലിലും 20 ചോദ്യം; അതിനിടയിൽ എവിടെയെങ്കിലും തുടർച്ചയായ 4 ശരി
+const LVI=[0,'ا','بَ','بِ','ـا','✍','بّ','جّ','⇄','🔗','✂','🏆','✍'];
 
 const GEN={};
 GEN[1]=()=>{const pool=G&&G.seen?LET.filter(l=>!G.seen.has(l[0])):LET;const t=(pool.length?pool:LET)[rnd(pool.length||28)];const o=shuf([t,...pick(LET.filter(x=>x!==t),5)]);
-  return{key:'1'+t[0],prompt:`<div class="ml big" style="font-size:46px">${t[1]}</div><div class="ml">ഈ അക്ഷരം തിരഞ്ഞെടുക്കുക</div>`,audio:t[2],kind:'choice',opts:o.map(x=>({t:x[0],v:x[0],c:'ar'})),ans:t[0]}};
+  return{key:'1'+t[0],prompt:`<div class="ml big" style="font-size:46px">${t[1]}</div>${t[3]?`<div class="ml" style="font-size:14px;color:var(--mut)">(${t[3]})</div>`:''}<div class="ml">ഈ അക്ഷരം തിരഞ്ഞെടുക്കുക</div>`,audio:t[2],kind:'choice',opts:o.map(x=>({t:x[0],v:x[0],c:'ar'})),ans:t[0]}};
 GEN[2]=()=>{const hs=[FA,KA,DA,SU],h=hs[rnd(4)],nT=3+rnd(2);let it=[];
   for(let i=0;i<12;i++)it.push({l:BASE[rnd(BASE.length)][0],h:i<nT?h:pick(hs.filter(x=>x!==h))[0]});it=shuf(it);
   return{key:'2'+h+it.map(i=>i.l).join(''),prompt:`<div class="ml">ഈ ഹറകത്തുള്ള (${HN[h]}) എല്ലാ അക്ഷരങ്ങളും തിരഞ്ഞെടുക്കുക</div><div class="ar big">${BASE[rnd(BASE.length)][0]+h}</div>`,
@@ -110,6 +111,10 @@ GEN[10]=()=>{const [s,m]=M8S[rnd(M8S.length)],p=parseM(s),cl=p.it.map(x=>x.repla
   const jn=i=>i<cl.length-1&&!NOJ.includes(cl[i][0]);
   const ctx=cl.map((x,i)=>(i>0&&jn(i-1)?'‍':'')+x+(jn(i)?'‍':''));
   return{key:'10'+s,prompt:`<div class="ml">ഈ വാക്കിലെ അക്ഷരങ്ങൾ ഓരോന്നും ഒറ്റയ്ക്ക് എഴുതുമ്പോഴുള്ള രൂപത്തിൽ (ചേർക്കാതെ), ഹറക്കത്ത് സഹിതം, ഓരോ കള്ളിയിലും എഴുതുക (${m})</div><div class="ar big" style="font-size:54px">${p.joined}</div>`,audio:p.joined,kind:'draw',cells:cl,ctx}};
+const W12=[['كتاب', 'കിതാബ്', 'പുസ്തകം', '📖'], ['باب', 'ബാബ്', 'വാതിൽ', '🚪'], ['نور', 'നൂർ', 'പ്രകാശം', '💡'], ['سلام', 'സലാം', 'സമാധാനം', '🤝'], ['قلم', 'ഖലം', 'പേന', '✒️'], ['قمر', 'ഖമർ', 'ചന്ദ്രൻ', '🌙'], ['شمس', 'ശംസ്', 'സൂര്യൻ', '☀️'], ['نجم', 'നജ്മ്', 'നക്ഷത്രം', '⭐'], ['بيت', 'ബൈത്ത്', 'വീട്', '🏠'], ['جمل', 'ജമൽ', 'ഒട്ടകം', '🐪'], ['فيل', 'ഫീൽ', 'ആന', '🐘'], ['سمك', 'സമക്', 'മീൻ', '🐟'], ['ورد', 'വർദ്', 'പൂവ്', '🌹'], ['دين', 'ദീൻ', 'മതം', '🕌'], ['مسجد', 'മസ്ജിദ്', 'പള്ളി', '🕌'], ['حج', 'ഹജ്ജ്', 'തീർത്ഥാടനം', '🕋'], ['نبي', 'നബി', 'പ്രവാചകൻ', '🌟'], ['قلب', 'ഖൽബ്', 'ഹൃദയം', '❤️'], ['بس', 'ബസ്', 'ബസ്', '🚌'], ['كار', 'കാർ', 'കാർ', '🚗']];
+GEN[12]=()=>{const [w,m,mean,e]=W12[rnd(W12.length)],cl=[...w];
+  const groups=[];let c=0;cl.forEach((x,i)=>{c++;if(NOJ.includes(x)&&i<cl.length-1){groups.push(c);c=0}});if(c)groups.push(c);
+  return{key:'12'+w,prompt:`<div class="ml">ഈ വാക്ക് അറബിയിൽ എഴുതുക</div><div style="font-size:50px;line-height:1.1;margin:6px 0">${e}</div><div class="ml big" style="font-size:44px">${m}</div><div class="ml" style="font-size:18px;color:var(--mut)">(${mean})</div><div class="ml" style="font-size:14px;color:var(--mut);margin-top:6px">ഹറക്കത്ത് വേണ്ട. ചേരുന്നവ ചേർത്ത് എഴുതുക, ا د ذ ر ز و എന്നിവയ്ക്ക് ശേഷം ഗ്യാപ്പ് ഇടുക</div>`,kind:'draw',cells:[w],cl,groups}};
 GEN[11]=()=>{const [w,m]=W11[rnd(W11.length)];
   return{key:'11'+w,prompt:`<div class="ml">ശരിയായ വാക്ക് തിരഞ്ഞെടുക്കുക</div><div class="ml big" style="font-size:44px">${m}</div>`,audio:w,kind:'choice',opts:wordOpts(w),ans:w}};
 
@@ -131,31 +136,51 @@ let S={mode:'normal',code:'',name:'',key:'normal'};
 let P={level:1,done:[],points:0,time:0,rank:null,ls:{streak:0,correct:0}};
 let G=null;
 const defP=()=>({level:1,done:[],points:0,time:0,rank:null,best:{},ls:{streak:0,correct:0}});
-const PQ=150,need=n=>n===1?28:LV[n].min,maxOf=n=>need(n)*PQ,totMax=()=>{let t=0;for(let n=1;n<=11;n++)t+=maxOf(n);return t};
-const sumBest=()=>{let t=0;for(let n=1;n<=11;n++)t+=(P.best&&P.best[n])||0;return t};
+const PQ=150,need=n=>QN,maxOf=n=>need(n)*PQ,totMax=()=>{let t=0;for(let n=1;n<=12;n++)t+=maxOf(n);return t};
+const sumBest=()=>{let t=0;for(let n=1;n<=12;n++)t+=(P.best&&P.best[n])||0;return t};
 function loadP(){try{P=JSON.parse(localStorage.getItem('cvp_'+S.key))||defP()}catch(e){P=defP()}
   if(!P.best){P.best={};const d=P.done||[];if(d.length&&P.points){const each=Math.round(P.points/d.length);d.forEach(n=>{P.best[n]=Math.min(each,maxOf(n))})}}
   P.points=sumBest()}
 function save(){try{localStorage.setItem('cvp_'+S.key,JSON.stringify(P));localStorage.setItem('cv_last',JSON.stringify(S))}catch(e){}}
 async function dbGet(code){
   const k=ck(code);
-  if(CFG.DB_URL){try{const r=await fetchT(`${CFG.DB_URL}/comps/${k}.json`);const j=await r.json();return j?Object.values(j):[]}catch(e){}}
+  if(CFG.DB_URL&&navigator.onLine!==false){try{const r=await fetchT(`${CFG.DB_URL}/comps/${k}.json`,undefined,4000);const j=await r.json();return j?Object.values(j):[]}catch(e){}}
   try{return JSON.parse(localStorage.getItem('cvb_'+k)||'[]')}catch(e){return[]}
 }
-async function dbPut(code,en){
-  const c=ck(code),k=en.name.toLowerCase().replace(/[.#$\[\]\/]/g,'_');
-  const better=(n,o)=>!o||n.points>o.points||(n.points===o.points&&n.time<=o.time);
-  if(CFG.DB_URL){
-    const u=`${CFG.DB_URL}/comps/${c}/${encodeURIComponent(k)}.json`;
-    try{
-      let o=null;try{o=await (await fetchT(u)).json()}catch(e){}
-      if(!better(en,o))return;          // നേടിയ ഉയർന്ന പോയിന്റ് ഒരിക്കലും കുറയില്ല
-      await fetchT(u,{method:'PUT',body:JSON.stringify(en)});return}catch(e){}}
-  const a=await dbGet(code),o=a.find(x=>x.name.toLowerCase()===en.name.toLowerCase());
+const better=(n,o)=>!o||n.points>o.points||(n.points===o.points&&n.time<=o.time);
+function localPut(c,en){
+  let a=[];try{a=JSON.parse(localStorage.getItem('cvb_'+c)||'[]')}catch(e){}
+  const o=a.find(x=>x.name.toLowerCase()===en.name.toLowerCase());
   if(!better(en,o))return;
-  const b=a.filter(x=>x.name.toLowerCase()!==en.name.toLowerCase());b.push(en);
-  try{localStorage.setItem('cvb_'+c,JSON.stringify(b))}catch(e){}
+  a=a.filter(x=>x.name.toLowerCase()!==en.name.toLowerCase());a.push(en);
+  try{localStorage.setItem('cvb_'+c,JSON.stringify(a))}catch(e){}
 }
+const qGet=()=>{try{return JSON.parse(localStorage.getItem('cv_q')||'{}')}catch(e){return{}}};
+const qSet=q=>{try{localStorage.setItem('cv_q',JSON.stringify(q))}catch(e){}};
+function qAdd(c,en){const q=qGet(),id=c+'|'+en.name.toLowerCase();if(!q[id]||better(en,q[id].en))q[id]={c,en};qSet(q)}
+async function remotePut(c,en){            // ഓൺലൈനിൽ അയക്കുന്നു; ഉയർന്ന പോയിന്റ് ഒരിക്കലും കുറയില്ല
+  const k=en.name.toLowerCase().replace(/[.#$\[\]\/]/g,'_');
+  const u=`${CFG.DB_URL}/comps/${c}/${encodeURIComponent(k)}.json`;
+  let o=null;const r=await fetchT(u);o=await r.json();
+  if(!better(en,o))return;
+  const w=await fetchT(u,{method:'PUT',body:JSON.stringify(en)});if(!w.ok)throw new Error('put')
+}
+let flushing=false;
+async function flushQ(){                    // നെറ്റ് ഇല്ലാതിരുന്നപ്പോൾ സൂക്ഷിച്ചവ അയക്കുന്നു
+  if(!CFG.DB_URL||flushing||navigator.onLine===false)return;
+  flushing=true;
+  try{const q=qGet();for(const id of Object.keys(q)){try{await remotePut(q[id].c,q[id].en);const n=qGet();delete n[id];qSet(n)}catch(e){break}}}
+  finally{flushing=false}
+}
+async function dbPut(code,en){
+  const c=ck(code);
+  localPut(c,en);                            // എപ്പോഴും ഫോണിൽ സേവ്
+  if(!CFG.DB_URL)return;
+  qAdd(c,en);                                // അയച്ചു തീരുംവരെ ക്യൂവിൽ
+  await flushQ();
+}
+window.addEventListener('online',()=>{flushQ();updNet()});window.addEventListener('offline',updNet);
+function updNet(){const b=$('#netb');if(b)b.style.display=navigator.onLine===false?'block':'none'}
 const sortB=a=>a.sort((x,y)=>y.points-x.points||x.time-y.time);
 async function pushBoard(final){
   if(S.mode!=='comp')return;
@@ -184,7 +209,7 @@ const colOf=p=>p>=85?'#1f9d55':p>=60?'#f4a300':'#ef5b4c';
 function dash(){
   const tot=P.points,mx=totMax(),pc=Math.round(tot/mx*100),R=46,C=2*Math.PI*R;
   const ring=`<svg viewBox="0 0 120 120" width="118" height="118" role="img" aria-label="ആകെ ${tot} / ${mx}"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#eadfc4" stroke-width="13"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="${colOf(pc)}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${(C*pc/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" font-size="24" font-weight="800" fill="#0a3f3d" font-family="Baloo Chettan 2,sans-serif">${pc}%</text><text x="60" y="78" text-anchor="middle" font-size="11" fill="#667a78">ആകെ</text></svg>`;
-  let bars='';for(let n=1;n<=11;n++){const p=pctOf(n),h=Math.max(4,p*.7);bars+=`<button class="bar1" data-n="${n}" aria-label="ലെവൽ ${n}: ${p}%"><i style="height:${h}px;background:${P.done.includes(n)||p?colOf(p):'#eadfc4'}"></i><em>${n}</em></button>`}
+  let bars='';for(let n=1;n<=12;n++){const p=pctOf(n),h=Math.max(4,p*.7);bars+=`<button class="bar1" data-n="${n}" aria-label="ലെവൽ ${n}: ${p}%"><i style="height:${h}px;background:${P.done.includes(n)||p?colOf(p):'#eadfc4'}"></i><em>${n}</em></button>`}
   return `<div class="dash"><div class="ringbox">${ring}<div class="rl"><b>⭐ ${tot}</b><small>/ ${mx} പോയിന്റ്</small></div></div><div class="chart"><div class="ct">ലെവൽ തിരിച്ചുള്ള സ്കോർ</div><div class="bars">${bars}</div><div class="leg"><span><u style="background:#1f9d55"></u>85%+</span><span><u style="background:#f4a300"></u>60%+</span><span><u style="background:#ef5b4c"></u>കുറവ്</span></div></div></div>`;
 }
 function weakest(){let w=0,wp=101;P.done.forEach(n=>{const p=pctOf(n);if(p<wp){wp=p;w=n}});return w&&wp<85?w:0}
@@ -194,7 +219,7 @@ function renderHome(){
   RT.querySelectorAll('.bar1').forEach(b=>b.onclick=()=>startLevel(+b.dataset.n,P.done.includes(+b.dataset.n)));
   const wk=weakest(),wb=$('#weak');
   if(wk){wb.hidden=false;wb.innerHTML=`🎯 ഏറ്റവും കുറവ് മാർക്ക്: ലെവൽ ${wk} – ${esc(LV[wk].t)} (${pctOf(wk)}%) <small>വീണ്ടും കളിച്ച് കൂട്ടാം</small>`;wb.onclick=()=>startLevel(wk,true)}else wb.hidden=true;
-  for(let n=1;n<=11;n++){
+  for(let n=1;n<=12;n++){
     const st=P.done.includes(n)?'dn':n===P.level?'cur':'op',p=pctOf(n),bst=(P.best&&P.best[n])||0;
     const b=el('button','lv '+st);
     b.innerHTML=`<b>${st==='dn'?'✓':LVI[n]}</b><span>${esc(LV[n].t)}<small>${bst}/${maxOf(n)}</small><i class="mb"><u style="width:${p}%;background:${colOf(p)}"></u></i></span>`;
@@ -202,9 +227,9 @@ function renderHome(){
     g.appendChild(b);
   }
   const dn=P.done.length;
-  $('#pfill').style.width=(dn/11*100)+'%';$('#ptxt').textContent=`${dn}/11`+(MASTER?' 🔓':'');
+  $('#pfill').style.width=(dn/12*100)+'%';$('#ptxt').textContent=`${dn}/12`+(MASTER?' 🔓':'');
   const c=$('#cont');
-  if(P.done.length>=11){c.hidden=false;c.textContent='🎓 സർട്ടിഫിക്കറ്റ് കാണുക'}
+  if(P.done.length>=12){c.hidden=false;c.textContent='🎓 സർട്ടിഫിക്കറ്റ് കാണുക'}
   else if(P.done.length||P.ls.streak||P.points){c.hidden=false;c.textContent=`⏩ തുടരുക – ലെവൽ ${P.level}`}
   else c.hidden=true;
   show('home');
@@ -219,8 +244,13 @@ $('#startComp').onclick=()=>{
   setSession({mode:'comp',code,name,key:'c|'+ck(code)+'|'+name.toLowerCase()});go();
 };
 $('#cont').onclick=go;
+$('#guide').onclick=()=>{
+  const rows=LET.map(l=>{const c=l[0],j=!NOJOIN.includes(c);
+    return `<div class="grow"><span class="ar">${c}</span><span>${esc(l[1])}${l[3]?`<small>${esc(l[3])}</small>`:''}<small>${j?'✅ ശേഷമുള്ള അക്ഷരത്തോട് ചേർക്കാം':'❌ ശേഷമുള്ള അക്ഷരത്തോട് ചേർക്കില്ല'}</small></span>${j?`<span class="ar ex">${c}ا</span>`:`<span class="no">ചേരില്ല</span>`}</div>`}).join('');
+  modal(`<h2>📖 അക്ഷരങ്ങൾ</h2><div class="gnote">✅ ശേഷം വരുന്ന അക്ഷരത്തോട് ചേർത്ത് എഴുതാൻ പറ്റുന്നവ · ❌ ചേർത്ത് എഴുതാൻ പറ്റാത്തവ (ا د ذ ر ز و). വലത്തുള്ള ഉദാഹരണം അലിഫിനോട് (ا) ചേർത്തപ്പോൾ അക്ഷരം എങ്ങനെ മാറുന്നു എന്ന് കാണിക്കുന്നു.</div><div class="gnote">س ش ص ض എന്നിവ ചേർത്താൽ അവസാനത്തെ വാല് നേരെയാകും: سا · شا · صا · ضا. ജ ഹ ഖ ഐൻ ഗൈൻ മീം കാഫ് ഹാ യാ എന്നിവയുടെ വാലും വളവും ചേരുമ്പോൾ ഒഴിവാകും.</div>${rows}`,[['അടയ്ക്കുക',null]]);
+};
 $('#eye').onclick=()=>{const i=$('#code');i.type=i.type==='password'?'text':'password'};
-function go(){P.done.length>=11?showDone():startLevel(Math.min(P.level,11),false)}
+function go(){P.done.length>=12?showDone():startLevel(Math.min(P.level,12),false)}
 $('#trophyBtn').onclick=()=>showBoard(normCode($('#code').value)||S.code);
 $('#trophy2').onclick=()=>showBoard(S.code);
 $('#back').onclick=()=>{addTime();save();stopSay();G=null;renderHome()};
@@ -230,7 +260,7 @@ $('#finBoard').onclick=()=>showBoard(S.code);
 /* ================= GAME CORE ================= */
 function startLevel(n,practice){
   const resume=!practice&&n===P.level&&!P.done.includes(n);
-  G={n,practice,streak:resume?P.ls.streak:0,correct:resume?P.ls.correct:0,wq:[],since:9,t0:Date.now(),hint:true,last:null,lock:0,seen:new Set(resume&&P.ls.seen?P.ls.seen:[])};
+  G={n,practice,streak:resume?P.ls.streak:0,correct:resume?P.ls.correct:0,asked:resume?(P.ls.asked||0):0,best:resume?(P.ls.best||0):0,wq:[],since:9,t0:Date.now(),hint:true,last:null,lock:0,seen:new Set(resume&&P.ls.seen?P.ls.seen:[])};
   $('#lvt').textContent=`ലെവൽ ${n}`+(practice?' (പ്രാക്ടീസ്)':'');
   $('#tm').textContent='';
   show('game');nextQ();
@@ -239,7 +269,7 @@ function addTime(){if(G&&G.t0){const d=(Date.now()-G.t0)/1000;if(!G.practice)P.t
 setInterval(()=>{if(G&&S.mode==='comp'&&$('#game').classList.contains('on'))$('#tm').textContent='⏱ '+fmt(P.time+(Date.now()-G.t0)/1000)},500);
 function hud(){
   $('#dots').innerHTML=Array.from({length:STREAK},(_,i)=>`<i class="${i<G.streak?'on':''}"></i>`).join('');
-  $('#cnt').textContent=`തുടർച്ചയായ ശരി: ${G.streak}/${STREAK} · ${G.n===1?'അക്ഷരങ്ങൾ: '+G.seen.size+'/28':'ശരി ഉത്തരങ്ങൾ: '+G.correct+'/'+LV[G.n].min}`+(G.wq.length?` · ആവർത്തിക്കാൻ: ${G.wq.length}`:'')+` · ⭐ ഈ കളി: ${G.pend||0}/${maxOf(G.n)} · മികച്ചത്: ${(P.best&&P.best[G.n])||0}`;
+  $('#cnt').textContent=`ചോദ്യം: ${Math.min(G.asked,QN)}/${QN} · തുടർച്ചയായ ശരി: ${G.streak}/${STREAK}${G.best>=STREAK?' ✔':''}`+(G.wq.length?` · ആവർത്തിക്കാൻ: ${G.wq.length}`:'')+` · ⭐ ഈ കളി: ${G.pend||0}/${maxOf(G.n)} · മികച്ചത്: ${(P.best&&P.best[G.n])||0}`;
 }
 function nextQ(){
   let q;
@@ -256,13 +286,14 @@ function render(q){
   R[q.kind](q,A);hud();
 }
 function finishQ(ok){
-  const q=G.q;addTime();
+  const q=G.q;addTime();G.asked++;
   if(ok){if(G.n===1)G.seen.add(q.ans);G.streak++;G.correct++;G.pend=Math.min(maxOf(G.n),(G.pend||0)+100+Math.max(0,50-Math.floor((Date.now()-G.qt)/400)));G.wq=G.wq.filter(x=>x!==q)}
   else{G.streak=0;G.pend=Math.max(0,(G.pend||0)-40);if(!G.wq.includes(q))G.wq.push(q);G.since=0}
+  if(G.streak>G.best)G.best=G.streak;
   G.since++;
-  if(!G.practice&&G.n===P.level)P.ls={streak:G.streak,correct:G.correct,seen:[...G.seen]};
+  if(!G.practice&&G.n===P.level)P.ls={streak:G.streak,correct:G.correct,asked:G.asked,best:G.best,seen:[...G.seen]};
   save();hud();
-  setTimeout(()=>{if(G&&G.streak>=STREAK&&G.correct>=LV[G.n].min&&!G.wq.length&&(G.n!==1||G.seen.size>=28))levelDone();else if(G)nextQ()},ok?650:1500);
+  setTimeout(()=>{if(G&&G.asked>=QN&&G.best>=STREAK)levelDone();else if(G)nextQ()},ok?650:1500);
 }
 R.choice=(q,A)=>{
   const g=el('div','opts'+(q.row?' row':''));
@@ -364,13 +395,15 @@ function diffScore(u,good,t,r){
   if(go<10||vo<10)return null;
   return{a:gc/go,b:vc/vo};
 }
-function compete(u,good,others,th=.25){
+function compete(u,good,others,th=.25,bmin=.45){
   const sg=shapeScore(u,good);let worst=-9,bk=null;
-  others.forEach(([k,t])=>{const d=diffScore(u,good,t,1);if(d&&d.b>.45&&d.b-d.a>worst){worst=d.b-d.a;bk=k}});
+  others.forEach(([k,t])=>{const d=diffScore(u,good,t,1);if(d&&d.b>bmin&&d.b-d.a>worst){worst=d.b-d.a;bk=k}});
   return{sg,bk:worst>th?bk:null};
 }
 function dedupe(good,list){return list.filter(([k,t])=>shapeScore(t,good)<.92)}
 
+const ISO_TH=.2,ISO_B=.35;
+const ASP_LO=.58,ASP_HI=1.75,XSIM={ي:'بتثنقى',ن:'بيق',ق:'نفو',ج:'حخع',ح:'جخع',خ:'جحغ',ع:'غجح',غ:'عخ',س:'شصمن',ش:'سصض',ك:'ل',ل:'كا',م:'ه',ه:'مو'};
 // ലെവൽ 10: ഓരോ കള്ളിയിലും ഒറ്റയ്ക്കുള്ള രൂപം
 function checkIsolated(u,W,H,cells){
   const N=cells.length;let why='';
@@ -380,45 +413,46 @@ function checkIsolated(u,W,H,cells){
     const base=cells[i];
     const iso=tmplInfo(base);
     const others=dedupe(iso,['ini','med','fin'].map(f=>[f,tmplInfo(f==='ini'?base+ZW:f==='med'?ZW+base+ZW:ZW+base)]));
-    const r=compete(gu,iso,others,.4);
+    const r=compete(gu,iso,others,ISO_TH,ISO_B);
     if(r.sg<.25)return{ok:false,msg:'ഒറ്റയ്ക്കുള്ള അക്ഷരരൂപം പൊരുത്തപ്പെടുന്നില്ല'};
+    // വലുപ്പ അനുപാതം ശരിയായ ഒറ്റ രൂപത്തോട് അടുത്തായിരിക്കണം (ഉദാ: വാലുള്ള ഒറ്റ "യാ" അല്ലാതെ വെറും കപ്പ് രൂപം തള്ളും)
+    const ar=gu.asp/iso.asp;
+    if(ar<ASP_LO||ar>ASP_HI)return{ok:false,msg:'ഒറ്റയ്ക്കുള്ള അക്ഷരത്തിന്റെ ആകൃതി/വാല് ശരിയായില്ല. ഒറ്റയ്ക്ക് വരുമ്പോഴുള്ള പൂർണ്ണ രൂപത്തിൽ എഴുതുക'};
+    // സമാന രൂപമുള്ള മറ്റ് അക്ഷരത്തോടാണോ കൂടുതൽ ചേരുന്നത്
+    const cf=[...new Set((SIM[base[0]]||'')+(XSIM[base[0]]||''))].filter(c=>!(base[0]==='ب'&&c==='ن')).map(c=>[c,tmplInfo(c)]).filter(([c,t])=>t&&shapeScore(t,iso)<.7);
+    const cr=compete(gu,iso,cf,.3,.5);
+    if(cr.bk)return{ok:false,msg:`ഇത് "${cr.bk}" പോലെയാണ് തോന്നുന്നത്, "${base[0]}" അല്ല. ശരിയായ ഒറ്റ രൂപത്തിൽ എഴുതുക`};
     if(r.bk)return{ok:false,msg:'ഇത് വാക്കിൽ ചേർന്നുവരുന്ന രൂപമാണ്; ഒറ്റയ്ക്ക് എഴുതുമ്പോഴുള്ള (ചേർക്കാത്ത) രൂപത്തിൽ എഴുതുക'};
   }
   return{ok:true,msg:''};
 }
 // ലെവൽ 9: ചേർത്തെഴുത്ത് – ചേരേണ്ടവ ചേർന്നോ, ഓരോ ഭാഗത്തും അക്ഷരരൂപം (തുടക്കം/നടുവ്/അവസാനം) ശരിയാണോ
+const DOTS={'ب':[0,1],'ت':[2,0],'ث':[3,0],'ج':[0,1],'خ':[1,0],'ذ':[1,0],'ز':[1,0],'ش':[3,0],'ض':[1,0],'ظ':[1,0],'غ':[1,0],'ف':[1,0],'ق':[2,0],'ن':[1,0],'ي':[0,2],'ة':[2,0]};
+// ചേർത്തെഴുത്ത് പരിശോധന: ഫോണ്ട് രൂപത്തോട് ഒത്തുനോക്കൽ കൈയെഴുത്തിൽ വിശ്വസനീയമല്ല, അതുകൊണ്ട് ഘടന നോക്കുന്നു:
+// 1) ചേരേണ്ടവ ചേർന്നോ / ചേരരുതാത്തവ വേർപെട്ടോ (ഭാഗങ്ങളുടെ എണ്ണം)  2) പുള്ളികൾ മുകളിലും താഴെയും ശരിയായ എണ്ണം  3) ഭാഗങ്ങളുടെ വീതിയുടെ അനുപാതം
 function checkJoined(u,W,H,cl,groups){
   const ic=inkComps(u,W,H,0,W);if(!ic||ic.comps.reduce((a,c)=>a+c.a,0)<60)return{ok:false,msg:'വളരെ കുറച്ച് മാത്രമേ എഴുതിയുള്ളൂ'};
-  const bodyMin=.42*ic.big;
-  const cs=ic.comps.filter(c=>Math.max(c.x1-c.x0+1,c.y1-c.y0+1)>=bodyMin).sort((a,b)=>(b.x0+b.x1)-(a.x0+a.x1));
-  if(cs.length>groups.length)return{ok:false,msg:`ചേരേണ്ട അക്ഷരങ്ങൾ ചേർന്നിട്ടില്ല. ${groups.length} ഭാഗങ്ങളായി എഴുതിയാൽ മതി, നിങ്ങൾ ${cs.length} ഭാഗങ്ങളായാണ് എഴുതിയത്.`};
-  // ഗ്രൂപ്പുകളായി അക്ഷരങ്ങൾ
-  const gs=[];let k=0;groups.forEach(n=>{gs.push(cl.slice(k,k+n));k+=n});
-  const test=(userInfo,parts)=>{
-    const good=tmplInfo(parts.join(''));
-    let others=[];
-    parts.forEach((x,i)=>['iso','ini','med','fin'].forEach(f=>others.push([f+i,tmplInfo(formStr(parts,i,f))])));
-    others.push(['all',tmplInfo(parts.join(ZN))]);
-    others=dedupe(good,others);
-    const r=compete(userInfo,good,others);
-    if(r.sg<.3)return{ok:false,msg:'അക്ഷരങ്ങളുടെ രൂപം പൊരുത്തപ്പെടുന്നില്ല'};
-    if(r.bk){
-      const m=/^(iso|ini|med|fin)(\d+)?$/.exec(r.bk);
-      return{ok:false,msg:m&&m[2]!==undefined?`"${stripH(parts[+m[2]])[0]}" വാക്കിൽ ഈ സ്ഥാനത്ത് വരുമ്പോൾ അതിന്റെ രൂപം മാറും. ചേർന്നുവരുന്ന രൂപത്തിൽ എഴുതുക`:'അക്ഷരരൂപങ്ങൾ ചേർക്കുമ്പോൾ മാറും, ശരിയായ രൂപത്തിൽ ചേർത്ത് എഴുതുക'};
-    }
-    return{ok:true,msg:''};
-  };
-  // ആദ്യം മുഴുവൻ വാക്കും ഒന്നായി നോക്കുന്നു; ശരിയല്ലെങ്കിൽ ഭാഗം ഭാഗമായും നോക്കുന്നു (ഗ്യാപ്പിന്റെ നീളം കുട്ടികൾക്ക് മാറാം)
-  const whole=test(shapeInfo(u,W,H,0,W),cl);
-  if(whole.ok)return whole;
-  if(cs.length===groups.length&&groups.length>1){
-    let allOk=true;
-    for(let i=0;i<cs.length&&allOk;i++){
-      const c=cs[i];if(!test(shapeInfo(u,W,H,c.x0-3,c.x1+4),gs[i]).ok)allOk=false;
-    }
-    if(allOk)return{ok:true,msg:''};
+  const big=ic.big,ext=c=>Math.max(c.x1-c.x0+1,c.y1-c.y0+1);
+  const body=ic.comps.filter(c=>ext(c)>=.25*big),marks=ic.comps.filter(c=>ext(c)<.25*big);
+  if(body.length>groups.length)return{ok:false,msg:`ചേരേണ്ട അക്ഷരങ്ങൾ ചേർന്നിട്ടില്ല. ${groups.length} ഭാഗങ്ങളായി എഴുതിയാൽ മതി, നിങ്ങൾ ${body.length} ഭാഗങ്ങളായാണ് എഴുതിയത്. (ا د ذ ر ز و എന്നിവയ്ക്ക് ശേഷം മാത്രം ഗ്യാപ്പ്)`};
+  if(body.length<groups.length)return{ok:false,msg:`ا د ذ ر ز و എന്നിവ ശേഷമുള്ള അക്ഷരത്തോട് ചേരില്ല. അവയ്ക്ക് ശേഷം ഗ്യാപ്പ് ഇടുക (${groups.length} ഭാഗം വേണം)`};
+  let cyy=0,cn=0;body.forEach(c=>{cyy+=c.sy;cn+=c.a});const cy=cyy/cn;let up=0,lo=0;
+  marks.forEach(c=>{const w=c.x1-c.x0+1,h=c.y1-c.y0+1,fill=c.a/(w*h);
+    if(Math.max(w,h)<=40&&Math.min(w,h)<=18&&fill>=.4){const n=Math.max(1,Math.round((Math.max(w,h)+6)/16));if(c.sy/c.a<cy)up+=n;else lo+=n}});
+  const ed=cl.reduce((a,x)=>{const d=DOTS[x[0]]||[0,0];return[a[0]+d[0],a[1]+d[1]]},[0,0]);
+  if(Math.abs(up-ed[0])>1||Math.abs(lo-ed[1])>1||Math.abs(up+lo-ed[0]-ed[1])>1)
+    return{ok:false,msg:`പുള്ളികൾ ശരിയല്ല: ഈ വാക്കിൽ മുകളിൽ ${ed[0]}, താഴെ ${ed[1]} പുള്ളി വേണം (നിങ്ങളുടേത് മുകളിൽ ${up}, താഴെ ${lo})`};
+  if(body.length>1){
+    const ctx=cl.map((x,i)=>(i>0&&!NOJ.includes(cl[i-1][0])?'\u200D':'')+x+(i<cl.length-1&&!NOJ.includes(x[0])?'\u200D':'')).join('');
+    const tc=mk(W,H),tx=tc.getContext('2d');tx.fillStyle='#f5c542';paintCell(tx,W,H,1,0,ctx);
+    const ti=inkComps(tx.getImageData(0,0,W,H).data,W,H,0,W);
+    if(ti){const tb=ti.comps.filter(c=>ext(c)>=.25*ti.big).sort((a,b)=>(b.x0+b.x1)-(a.x0+a.x1));
+      const ub=body.slice().sort((a,b)=>(b.x0+b.x1)-(a.x0+a.x1));
+      if(tb.length===ub.length){const tw=tb.reduce((a,c)=>a+c.x1-c.x0+1,0),uw=ub.reduce((a,c)=>a+c.x1-c.x0+1,0);let dev=0;
+        tb.forEach((c,i)=>{dev=Math.max(dev,Math.abs((c.x1-c.x0+1)/tw-(ub[i].x1-ub[i].x0+1)/uw))});
+        if(dev>.2)return{ok:false,msg:'ഭാഗങ്ങളുടെ വലുപ്പം ശരിയല്ല: ഓരോ ഭാഗത്തിലും ശരിയായ എണ്ണം അക്ഷരങ്ങൾ എഴുതുക'}}}
   }
-  return whole;
+  return{ok:true,msg:''};
 }
 
 R.draw=(q,A)=>{
@@ -436,7 +470,7 @@ R.draw=(q,A)=>{
   dc.onpointermove=e=>{if(!dr)return;const[x,y]=pos(e);d.strokeStyle='#f5c542';d.lineWidth=10;d.lineCap='round';d.beginPath();d.moveTo(lx,ly);d.lineTo(x,y);d.stroke();lx=x;ly=y};
   dc.onpointerup=dc.onpointercancel=()=>dr=false;
   const acts=$('#acts');
-  const bc=el('button','btn');bc.textContent='🗑 മായ്ക്കുക';bc.onclick=()=>{if(G.lock)return;d.clearRect(0,0,W,H);any=false;wrap.classList.remove('bad','ok');ghost();const so=$('#selfok');if(so)so.remove()};
+  const bc=el('button','btn');bc.textContent='🗑 മായ്ക്കുക';bc.onclick=()=>{if(G.lock)return;d.clearRect(0,0,W,H);any=false;wrap.classList.remove('bad','ok');ghost();};
   const bk=el('button','btn gold');bk.textContent='✔ പരിശോധിക്കുക';
   bk.onclick=()=>{
     if(G.lock)return;if(!any){toast('ആദ്യം എഴുതുക');return}G.lock=1;
@@ -444,13 +478,6 @@ R.draw=(q,A)=>{
     const r=q.groups?checkJoined(u,W,H,q.cl,q.groups):checkIsolated(u,W,H,q.cells);ok=r.ok;why=r.msg;
     if(!ok&&why)toast(why);
     wrap.classList.add(ok?'ok':'bad');if(!ok)ghost('#22c55e',.6);
-    // മത്സരമല്ലാത്ത കളിയിൽ: തെറ്റ് വന്നാൽ വീണ്ടും ശ്രമിക്കാം, അല്ലെങ്കിൽ "ശരിയാണ്" എന്ന് ഉറപ്പിക്കാം
-    if(!ok&&(S.mode!=='comp'||G.practice)){
-      G.lock=0;
-      if(!$('#selfok')){const so=el('button','btn');so.id='selfok';so.textContent='✔ ഞാൻ ശരിയായി എഴുതി';
-        so.onclick=()=>{if(G.lock)return;G.lock=1;wrap.classList.remove('bad');wrap.classList.add('ok');so.remove();finishQ(true)};acts.appendChild(so)}
-      return;
-    }
     finishQ(ok);
   };
   acts.append(bc,bk);
@@ -486,8 +513,8 @@ function levelDone(){
   stopSay();addTime();const n=G.n,practice=G.practice,sc=G.pend||0,old=(P.best&&P.best[n])||0,imp=sc>old,first=!P.done.includes(n);
   if(!P.best)P.best={};if(imp)P.best[n]=sc;
   if(first)P.done.push(n);
-  let nx=1;while(nx<=11&&P.done.includes(nx))nx++;P.level=nx;P.ls={streak:0,correct:0};P.points=sumBest();save();
-  const allDone=P.done.length>=11;
+  let nx=1;while(nx<=12&&P.done.includes(nx))nx++;P.level=nx;P.ls={streak:0,correct:0,asked:0,best:0};P.points=sumBest();save();
+  const allDone=P.done.length>=12;
   if(!allDone||practice)pushBoard(false);
   celebrate(async()=>{
     if(allDone&&first){await pushBoard(true);finalize();return}
@@ -495,7 +522,7 @@ function levelDone(){
     modal(`<h2>🎉 ലെവൽ ${n} പൂർത്തിയായി!</h2><p>${esc(LV[n].t)}</p><p style="font-size:1.4rem;font-weight:800">⭐ ${sc} / ${maxOf(n)} <span style="color:#667a78;font-size:.9rem">(${pc}%)</span></p>`+
       (first?'<p>ആദ്യ സ്കോർ രേഖപ്പെടുത്തി ✓</p>':imp?`<p style="color:#1f9d55;font-weight:700">🚀 പുതിയ മികച്ച സ്കോർ! (മുമ്പ് ${old})</p>`:`<p style="color:#667a78">മികച്ച സ്കോർ ${old} തന്നെ തുടരുന്നു. ഒന്നുകൂടി ശ്രമിക്കൂ!</p>`)+
       `<p>ആകെ ⭐ ${P.points} / ${totMax()}${S.mode==='comp'?' · ⏱ '+fmt(P.time):''}</p>`,
-      [...(sc<maxOf(n)*.85?[['വീണ്ടും കളിച്ച് സ്കോർ കൂട്ടാം ↻',()=>startLevel(n,true),'gold']]:[]),...(n<11?[['അടുത്ത ലെവൽ ▶',()=>startLevel(n+1,P.done.includes(n+1)),sc<maxOf(n)*.85?'':'gold']]:[]),['ലെവൽ മാപ്പ്',()=>{G=null;renderHome()},'ghost']]);
+      [...(sc<maxOf(n)*.85?[['വീണ്ടും കളിച്ച് സ്കോർ കൂട്ടാം ↻',()=>startLevel(n,true),'gold']]:[]),...(n<12?[['അടുത്ത ലെവൽ ▶',()=>startLevel(n+1,P.done.includes(n+1)),sc<maxOf(n)*.85?'':'gold']]:[]),['ലെവൽ മാപ്പ്',()=>{G=null;renderHome()},'ghost']]);
   });
 }
 async function finalize(){
@@ -511,7 +538,15 @@ function showDone(){
   show('fin');drawCert();
 }
 $('#certName').oninput=drawCert;$('#hideRank').onchange=drawCert;
+let CERT_STYLE='modern';try{CERT_STYLE=localStorage.getItem('cv_cs')||'modern'}catch(e){}
+function setCS(s){CERT_STYLE=s;try{localStorage.setItem('cv_cs',s)}catch(e){}$('#stM').classList.toggle('ghost',s!=='modern');$('#stC').classList.toggle('ghost',s!=='classic');drawCert()}
+$('#stM').onclick=()=>setCS('modern');$('#stC').onclick=()=>setCS('classic');
 function drawCert(){
+  $('#stM').classList.toggle('ghost',CERT_STYLE!=='modern');$('#stC').classList.toggle('ghost',CERT_STYLE!=='classic');
+  if(CERT_STYLE==='modern')return drawCertModern();
+  drawCertClassic();
+}
+function drawCertClassic(){
   const c=$('#cert'),W=1200,H=850;c.width=W;c.height=H;const x=c.getContext('2d');
   const name=$('#certName').value.trim()||'Your Name';
   const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fffdf2');g.addColorStop(1,'#fdf0c8');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -525,12 +560,69 @@ function drawCert(){
   x.fillStyle='#b8820a';let fs=96;x.font=`800 ${fs}px "Noto Sans Malayalam",serif`;while(x.measureText(name).width>W-260&&fs>30){fs-=4;x.font=`800 ${fs}px "Noto Sans Malayalam",serif`}
   x.fillText(name,W/2,400);x.fillRect(220,425,W-440,3);
   x.fillStyle='#333';x.font='500 36px "Noto Sans Malayalam",sans-serif';
-  x.fillText('has successfully completed all 11 levels of',W/2,500);
+  x.fillText('has successfully completed all 12 levels of',W/2,500);
   x.font='800 44px "Noto Sans Malayalam",sans-serif';x.fillStyle='#0f5a5c';x.fillText('CV – Arabic Learning Game',W/2,565);
   x.font='600 36px "Noto Sans Malayalam",sans-serif';x.fillStyle='#333';
   x.fillText(`Points: ${P.points}`+(S.mode==='comp'?`   |   Time: ${fmt(P.time)}`:''),W/2,640);
   if(S.mode==='comp'&&P.rank&&!$('#hideRank').checked){x.font='800 52px "Noto Sans Malayalam",sans-serif';x.fillStyle='#b8820a';x.fillText('🏆 '+rankTxt(P.rank),W/2,720)}
   x.font='400 26px "Noto Sans Malayalam",sans-serif';x.fillStyle='#777';x.fillText(new Date().toLocaleDateString('en-GB'),W/2,775);
+}
+
+function star8(x,cx,cy,r){x.beginPath();for(let i=0;i<16;i++){const a=Math.PI/8*i-Math.PI/2,rr=i%2?r*.58:r;x.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a))}x.closePath()}
+function drawCertModern(){
+  const c=$('#cert'),W=1200,H=850;c.width=W;c.height=H;const x=c.getContext('2d');
+  const name=$('#certName').value.trim()||'Your Name';
+  const F='"Noto Sans Malayalam","Inter",system-ui,sans-serif';
+  const sp=v=>{try{x.letterSpacing=v}catch(e){}};
+  // background
+  x.fillStyle='#fbfaf4';x.fillRect(0,0,W,H);
+  // left band with star pattern
+  const BW=300,g=x.createLinearGradient(0,0,BW,H);g.addColorStop(0,'#0a3f42');g.addColorStop(1,'#0f6a66');x.fillStyle=g;x.fillRect(0,0,BW,H);
+  x.save();x.beginPath();x.rect(0,0,BW,H);x.clip();x.strokeStyle='rgba(255,255,255,.10)';x.lineWidth=2;
+  for(let r=0;r<9;r++)for(let q=0;q<4;q++){star8(x,(q+(r%2?.5:0))*100+30,r*100+20,44);x.stroke()}
+  x.restore();
+  x.fillStyle='#e0b13a';x.fillRect(BW,0,8,H);
+  // medal
+  const mx=150,my=300;
+  const mg=x.createRadialGradient(mx-20,my-30,10,mx,my,100);mg.addColorStop(0,'#fff0b0');mg.addColorStop(.5,'#e8b93c');mg.addColorStop(1,'#b7861a');
+  x.fillStyle='rgba(0,0,0,.25)';x.beginPath();x.arc(mx+4,my+8,98,0,7);x.fill();
+  x.fillStyle=mg;x.beginPath();x.arc(mx,my,98,0,7);x.fill();
+  x.strokeStyle='#fff3c4';x.lineWidth=4;x.beginPath();x.arc(mx,my,84,0,7);x.stroke();
+  x.fillStyle='#0a3f42';x.textAlign='center';x.font=`800 78px ${F}`;sp('0px');x.fillText('12',mx,my+14);
+  x.font=`700 20px ${F}`;sp('4px');x.fillText('LEVELS',mx,my+46);
+  x.fillStyle='#fff';x.font=`700 26px ${F}`;sp('3px');x.fillText('CV',mx,540);
+  x.font=`500 18px ${F}`;sp('2px');x.fillStyle='rgba(255,255,255,.75)';x.fillText('ARABIC',mx,568);x.fillText('LEARNING GAME',mx,592);
+  x.font='700 56px "Noto Naskh Arabic",serif';sp('0px');x.fillStyle='#f3d27a';x.fillText('مُمْتَاز',mx,720);
+  // main content
+  const L=360,R=W-70,CX=(L+R)/2;
+  x.strokeStyle='rgba(224,177,58,.55)';x.lineWidth=3;x.strokeRect(L-30,40,R-L+60,H-80);
+  x.textAlign='center';
+  x.fillStyle='#b7861a';x.font=`700 24px ${F}`;sp('10px');x.fillText('CERTIFICATE',CX,128);
+  x.fillStyle='#0a3f42';x.font=`800 76px ${F}`;sp('0px');x.fillText('of Completion',CX,215);
+  x.fillStyle='#e0b13a';x.fillRect(CX-60,245,120,5);
+  x.fillStyle='#667';x.font=`500 27px ${F}`;x.fillText('This certificate is proudly presented to',CX,315);
+  let fs=92;x.fillStyle='#0b2f33';x.font=`800 ${fs}px ${F}`;while(x.measureText(name).width>R-L-40&&fs>34){fs-=4;x.font=`800 ${fs}px ${F}`}
+  x.fillText(name,CX,420);
+  const nw=Math.min(R-L-40,Math.max(300,x.measureText(name).width+60));x.fillStyle='#e0b13a';x.fillRect(CX-nw/2,446,nw,3);
+  x.fillStyle='#555';x.font=`500 29px ${F}`;x.fillText('for successfully completing all 12 levels of',CX,508);
+  x.fillStyle='#0f6a66';x.font=`800 42px ${F}`;x.fillText('CV – Arabic Learning Game',CX,562);
+  // chips
+  const chips=[['POINTS',String(P.points)]];
+  if(S.mode==='comp'){chips.push(['TIME',fmt(P.time)]);if(P.rank&&!$('#hideRank').checked)chips.push(['RANK',rankTxt(P.rank).replace(' Rank','')])}
+  else chips.push(['LEVELS','12 / 12']);
+  const cw=190,ch=104,gap=24,tot=chips.length*cw+(chips.length-1)*gap;let cx0=CX-tot/2;
+  chips.forEach(([k,v])=>{
+    x.fillStyle='#fff';x.shadowColor='rgba(10,63,66,.18)';x.shadowBlur=16;x.shadowOffsetY=5;
+    x.beginPath();x.roundRect(cx0,610,cw,ch,18);x.fill();x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0;
+    x.fillStyle='#e0b13a';x.fillRect(cx0+18,610+14,28,4);
+    x.fillStyle='#889';x.font=`700 17px ${F}`;sp('4px');x.fillText(k,cx0+cw/2,610+44);
+    x.fillStyle='#0a3f42';x.font=`800 38px ${F}`;sp('0px');x.fillText(v,cx0+cw/2,610+88);
+    cx0+=cw+gap});
+  // footer
+  const d=new Date(),ds=d.toLocaleDateString('en-GB');
+  let h=0;const sd=name+ds+P.points;for(let i=0;i<sd.length;i++)h=(h*31+sd.charCodeAt(i))>>>0;
+  x.textAlign='left';x.fillStyle='#889';x.font=`500 21px ${F}`;sp('1px');x.fillText('Date: '+ds,L,790);
+  x.textAlign='right';x.fillText('No. CV-'+h.toString(36).toUpperCase().padStart(6,'0').slice(0,6),R,790);
 }
 function certBlob(){return new Promise(r=>$('#cert').toBlob(r,'image/png'))}
 $('#dl').onclick=async()=>{const b=await certBlob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='CV-Certificate.png';a.click()};
@@ -547,14 +639,14 @@ $('#wa').onclick=async()=>{
   /* ===== CV Arabic-മായി ബന്ധിപ്പിക്കൽ ===== */
   function summary() {
     var P0 = null; try { P0 = JSON.parse(localStorage.getItem("cvp_normal") || "null"); } catch (e) { /* ignore */ }
-    var lv = P0 ? Math.min((P0.done || []).length, 11) : 0;
-    return { done: lv, total: 11, pts: P0 ? P0.points || 0 : 0 };
+    var lv = P0 ? Math.min((P0.done || []).length, 12) : 0;
+    return { done: lv, total: 12, pts: P0 ? P0.points || 0 : 0 };
   }
   function open() {
     var app = document.getElementById("app"), sh = document.getElementById("sheet");
     if (app) app.hidden = true; if (sh) sh.hidden = true; host.hidden = false;
     try { var l = JSON.parse(localStorage.getItem("cv_last") || "null"); if (l) { S = l; if (l.mode === "comp") { $("#code").value = l.code; $("#pname").value = l.name; } } } catch (e) { /* ignore */ }
-    loadP(); renderHome();
+    loadP(); renderHome(); updNet(); flushQ();
   }
   function exit() {
     stopSay(); G = null; host.hidden = true;

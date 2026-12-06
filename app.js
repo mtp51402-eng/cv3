@@ -741,8 +741,8 @@
   /* ---------- സർട്ടിഫിക്കറ്റ് ---------- */
   var certReady = function () { return doneCount("am") >= AM.length && !!S.wDone; };
   function lvCard() {
-    var sm = window.CVL ? window.CVL.summary() : { done: 0, total: 11, pts: 0 };
-    return '<h2>ലെവൽ ഗെയിമും മത്സരവും</h2><button type="button" class="wcard lvc' + (sm.done >= sm.total ? " done" : "") + '" data-act="open-lv"><span class="ml">🏁 11 ലെവൽ • കോഡ് വച്ച് മത്സരിക്കാം</span><small>ഹറക്കത്ത്, മദ്ദ്, ശദ്ദ്, വാക്കുകൾ, കൂട്ടിയെഴുത്ത് • ലെവൽ ' + sm.done + "/" + sm.total + (sm.pts ? " • ⭐ " + sm.pts : "") + " • ലീഡർബോർഡ്, സർട്ടിഫിക്കറ്റ്</small></button>";
+    var sm = window.CVL ? window.CVL.summary() : { done: 0, total: 12, pts: 0 };
+    return '<h2>ലെവൽ ഗെയിമും മത്സരവും</h2><button type="button" class="wcard lvc' + (sm.done >= sm.total ? " done" : "") + '" data-act="open-lv"><span class="ml">🏁 12 ലെവൽ • കോഡ് വച്ച് മത്സരിക്കാം</span><small>ഹറക്കത്ത്, മദ്ദ്, ശദ്ദ്, വാക്കുകൾ, കൂട്ടിയെഴുത്ത് • ലെവൽ ' + sm.done + "/" + sm.total + (sm.pts ? " • ⭐ " + sm.pts : "") + " • ലീഡർബോർഡ്, സർട്ടിഫിക്കറ്റ്</small></button>";
   }
   function certCard() {
     var d = doneCount("am");
