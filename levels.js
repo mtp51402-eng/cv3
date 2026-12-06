@@ -178,16 +178,16 @@ function show(id){RT.querySelectorAll('.screen').forEach(s=>s.classList.toggle('
 function renderHome(){
   const g=$('#lvgrid');g.innerHTML='';
   for(let n=1;n<=11;n++){
-    const st=n<P.level?'dn':n===P.level?'cur':MASTER?'op':'lock';
+    const st=P.done.includes(n)?'dn':n===P.level?'cur':'op';
     const b=el('button','lv '+st);
     b.innerHTML=`<b>${st==='dn'?'✓':st==='lock'?'🔒':LVI[n]}</b><span>${esc(LV[n].t)}</span>`;
-    if(st!=='lock')b.onclick=()=>startLevel(n,n!==P.level);
+    b.onclick=()=>startLevel(n,P.done.includes(n));
     g.appendChild(b);
   }
-  const dn=Math.min(Math.max(P.level-1,0),11);
+  const dn=P.done.length;
   $('#pfill').style.width=(dn/11*100)+'%';$('#ptxt').textContent=`${dn}/11`+(MASTER?' 🔓':'');
   const c=$('#cont');
-  if(P.level>11){c.hidden=false;c.textContent='🎓 സർട്ടിഫിക്കറ്റ് കാണുക'}
+  if(P.done.length>=11){c.hidden=false;c.textContent='🎓 സർട്ടിഫിക്കറ്റ് കാണുക'}
   else if(P.done.length||P.ls.streak||P.points){c.hidden=false;c.textContent=`⏩ തുടരുക – ലെവൽ ${P.level}`}
   else c.hidden=true;
   show('home');
@@ -203,7 +203,7 @@ $('#startComp').onclick=()=>{
 };
 $('#cont').onclick=go;
 $('#eye').onclick=()=>{const i=$('#code');i.type=i.type==='password'?'text':'password'};
-function go(){P.level>11?showDone():startLevel(Math.min(P.level,11),false)}
+function go(){P.done.length>=11?showDone():startLevel(Math.min(P.level,11),false)}
 $('#trophyBtn').onclick=()=>showBoard(normCode($('#code').value)||S.code);
 $('#trophy2').onclick=()=>showBoard(S.code);
 $('#back').onclick=()=>{addTime();save();stopSay();G=null;renderHome()};
@@ -212,7 +212,7 @@ $('#finBoard').onclick=()=>showBoard(S.code);
 
 /* ================= GAME CORE ================= */
 function startLevel(n,practice){
-  const resume=!practice&&n===P.level;
+  const resume=!practice&&n===P.level&&!P.done.includes(n);
   G={n,practice,streak:resume?P.ls.streak:0,correct:resume?P.ls.correct:0,wq:[],since:9,t0:Date.now(),hint:true,last:null,lock:0,seen:new Set(resume&&P.ls.seen?P.ls.seen:[])};
   $('#lvt').textContent=`ലെവൽ ${n}`+(practice?' (പ്രാക്ടീസ്)':'');
   $('#tm').textContent='';
@@ -240,10 +240,10 @@ function render(q){
 }
 function finishQ(ok){
   const q=G.q;addTime();
-  if(ok){if(G.n===1)G.seen.add(q.ans);G.streak++;G.correct++;if(!G.practice)P.points+=100+Math.max(0,50-Math.floor((Date.now()-G.qt)/400));G.wq=G.wq.filter(x=>x!==q)}
+  if(ok){if(G.n===1)G.seen.add(q.ans);G.streak++;G.correct++;if(!G.practice)G.pend=(G.pend||0)+100+Math.max(0,50-Math.floor((Date.now()-G.qt)/400));G.wq=G.wq.filter(x=>x!==q)}
   else{G.streak=0;if(!G.wq.includes(q))G.wq.push(q);G.since=0}
   G.since++;
-  if(!G.practice)P.ls={streak:G.streak,correct:G.correct,seen:[...G.seen]};
+  if(!G.practice&&G.n===P.level)P.ls={streak:G.streak,correct:G.correct,seen:[...G.seen]};
   save();hud();
   setTimeout(()=>{if(G&&G.streak>=STREAK&&G.correct>=LV[G.n].min&&!G.wq.length&&(G.n!==1||G.seen.size>=28))levelDone();else if(G)nextQ()},ok?650:1500);
 }
@@ -467,11 +467,11 @@ function celebrate(then){
 }
 function levelDone(){
   stopSay();addTime();const n=G.n,practice=G.practice;
-  if(!practice){if(!P.done.includes(n))P.done.push(n);if(P.level===n)P.level=n+1;P.ls={streak:0,correct:0};save();if(n<11)pushBoard(false)}
+  if(!practice){if(!P.done.includes(n)){P.done.push(n);P.points+=(G.pend||0)}let nx=1;while(nx<=11&&P.done.includes(nx))nx++;P.level=nx;if(n===P.level||true)P.ls={streak:0,correct:0};save();if(P.done.length<11)pushBoard(false)}
   celebrate(async()=>{
-    if(n===11&&!practice){await pushBoard(true);finalize();return}
+    if(!practice&&P.done.length>=11){await pushBoard(true);finalize();return}
     modal(`<h2>🎉 ലെവൽ ${n} പൂർത്തിയായി!</h2><p>${esc(LV[n].t)}</p><p>⭐ ${P.points} പോയിന്റ്${S.mode==='comp'?' · ⏱ '+fmt(P.time):''}</p>`,
-      practice?[['ലെവൽ മാപ്പ്',()=>{G=null;renderHome()}]]:[['അടുത്ത ലെവൽ ▶',()=>startLevel(n+1,false),'gold'],['മാപ്പ്',()=>{G=null;renderHome()}]]);
+      practice?[['ലെവൽ മാപ്പ്',()=>{G=null;renderHome()}]]:[['അടുത്ത ലെവൽ ▶',()=>startLevel(n+1,P.done.includes(n+1)),'gold'],['മാപ്പ്',()=>{G=null;renderHome()}]]);
   });
 }
 async function finalize(){
@@ -523,7 +523,7 @@ $('#wa').onclick=async()=>{
   /* ===== CV Arabic-മായി ബന്ധിപ്പിക്കൽ ===== */
   function summary() {
     var P0 = null; try { P0 = JSON.parse(localStorage.getItem("cvp_normal") || "null"); } catch (e) { /* ignore */ }
-    var lv = P0 ? Math.min(Math.max((P0.level || 1) - 1, 0), 11) : 0;
+    var lv = P0 ? Math.min((P0.done || []).length, 11) : 0;
     return { done: lv, total: 11, pts: P0 ? P0.points || 0 : 0 };
   }
   function open() {
