@@ -163,15 +163,15 @@
     if (cur >= listOf(ct).length) { ct = ot; cur = firstOpen(ct); }
     var dnA = doneCount("ar"), dnM = doneCount("am"), tot = MAIN.length + AM.length, pct = Math.round((dnA + dnM) / tot * 100), curL = cur < listOf(ct).length ? listOf(ct)[cur] : null;
     root.innerHTML =
-      '<header class="hero"><div class="hero-top"><div class="brand">CV Arabic</div><span class="hbtns"><button type="button" class="icon" data-act="lv-board" aria-label="ലീഡർബോർഡ്">🏆</button><button type="button" class="icon" data-act="settings" aria-label="ക്രമീകരണങ്ങൾ">⚙</button></span></div>' +
+      '<header class="hero"><div class="hero-top"><div class="brand">CV Arabic</div><span class="hbtns"><button type="button" class="pill" data-act="lv-board" aria-label="ലീഡർബോർഡ്">🏆 ലീഡർബോർഡ്</button><button type="button" class="icon" data-act="settings" aria-label="ക്രമീകരണങ്ങൾ">⚙</button></span></div>' +
       '<h1>അറബി അക്ഷരങ്ങൾ<br>ഓരോന്നായി പഠിക്കാം</h1>' +
       '<div class="roadbar" aria-hidden="true"><div class="lane"></div><div class="mini-car"><span class="ar">' + (curL ? curL.c : "✓") + '</span></div></div>' +
       '<div class="prog"><div class="prog-bar"><i style="width:' + pct + '%"></i></div><span>അറബി ' + dnA + "/" + MAIN.length + " • മലയാളം " + dnM + "/" + AM.length + "</span></div>" +
       (curL ? '<button type="button" class="btn gold big" data-act="open" data-t="' + ct + '" data-i="' + cur + '">' + ((dnA + dnM) ? "തുടരാം" : "തുടങ്ങാം") + " — " + esc(curL.name) + " ▸</button>" : '<div class="allDone">എല്ലാ അക്ഷരങ്ങളും പഠിച്ചു! 🎉</div>') +
-      '</header><main class="wrap"><h2>അറബി അക്ഷരമാല</h2><div class="grid" dir="rtl">' + tilesFor("ar") + "</div>" +
+      '</header><main class="wrap">' + lvBanner() + '<h2>അറബി അക്ഷരമാല</h2><div class="grid" dir="rtl">' + tilesFor("ar") + "</div>" +
       '<h2>അറബി മലയാളം അക്ഷരങ്ങൾ</h2><p class="sub">മലയാള ശബ്ദങ്ങൾ അറബി അക്ഷരങ്ങളിൽ. ഓരോന്നിലും എ, ഒ അടയാളങ്ങളും സ്വരങ്ങളും പഠിക്കാം.</p><div class="grid" dir="rtl">' + tilesFor("am") + "</div>" +
       '<h2>മലയാള വാക്കുകൾ</h2><button type="button" class="wcard' + (S.wDone ? " done" : "") + '" data-act="open-w"><span class="ml">കല · മഴ · തേൻ</span><small>മലയാള വാക്ക് അറബി മലയാളത്തിൽ എഴുതാം</small>' + (S.wDone ? '<b class="star y">★</b>' : "") + "</button>" +
-      lvCard() + '<h2>സർട്ടിഫിക്കറ്റ്</h2>' + certCard() + '<p class="note">ഇഷ്ടമുള്ള അക്ഷരം തിരഞ്ഞെടുത്ത് പഠിക്കാം. <b class="star y inl">★</b> മഞ്ഞ നക്ഷത്രം = കളിച്ച് പൂർത്തിയാക്കി (“അറിയാം” ഒഴിവാക്കിയവയ്ക്ക് നക്ഷത്രം ഇല്ല). <b class="star r inl">★</b> ചുവപ്പ് നക്ഷത്രം = അവസാനം കളിച്ചത്.</p></main>';
+      '<h2>സർട്ടിഫിക്കറ്റ്</h2>' + certCard() + '<p class="note">ഇഷ്ടമുള്ള അക്ഷരം തിരഞ്ഞെടുത്ത് പഠിക്കാം. <b class="star y inl">★</b> മഞ്ഞ നക്ഷത്രം = കളിച്ച് പൂർത്തിയാക്കി (“അറിയാം” ഒഴിവാക്കിയവയ്ക്ക് നക്ഷത്രം ഇല്ല). <b class="star r inl">★</b> ചുവപ്പ് നക്ഷത്രം = അവസാനം കളിച്ചത്.</p></main>' + tabBar();
   }
 
     function settings() {
@@ -740,6 +740,13 @@
 
   /* ---------- സർട്ടിഫിക്കറ്റ് ---------- */
   var certReady = function () { return doneCount("am") >= AM.length && !!S.wDone; };
+  function tabBar() {
+    return '<nav class="tabs" aria-label="മെനു"><button type="button" class="tab on" data-act="tab-learn"><i>📚</i><span>പഠിക്കാം</span></button><button type="button" class="tab hot" data-act="open-lv"><i>🎮</i><span>ലെവൽ ഗെയിം</span></button><button type="button" class="tab" data-act="lv-board"><i>🏆</i><span>ലീഡർബോർഡ്</span></button></nav>';
+  }
+  function lvBanner() {
+    var sm = window.CVL ? window.CVL.summary() : { done: 0, total: 12, pts: 0 };
+    return '<button type="button" class="lvban" data-act="open-lv"><span class="lvb-ic">🏁</span><span class="lvb-tx"><b>ലെവൽ ഗെയിം &amp; മത്സരം</b><small>12 ലെവൽ • കോഡ് വച്ച് കൂട്ടുകാരുമായി മത്സരിക്കാം</small><em>ലെവൽ ' + sm.done + "/" + sm.total + (sm.pts ? " • ⭐ " + sm.pts : "") + '</em></span><span class="lvb-go">കളിക്കാം ▸</span></button>';
+  }
   function lvCard() {
     var sm = window.CVL ? window.CVL.summary() : { done: 0, total: 12, pts: 0 };
     return '<h2>ലെവൽ ഗെയിമും മത്സരവും</h2><button type="button" class="wcard lvc' + (sm.done >= sm.total ? " done" : "") + '" data-act="open-lv"><span class="ml">🏁 12 ലെവൽ • കോഡ് വച്ച് മത്സരിക്കാം</span><small>ഹറക്കത്ത്, മദ്ദ്, ശദ്ദ്, വാക്കുകൾ, കൂട്ടിയെഴുത്ത് • ലെവൽ ' + sm.done + "/" + sm.total + (sm.pts ? " • ⭐ " + sm.pts : "") + " • ലീഡർബോർഡ്, സർട്ടിഫിക്കറ്റ്</small></button>";
@@ -818,6 +825,7 @@
     open: function (el) { closeSheet(); openLetter(Number(el.dataset.i), el.dataset.t || "ar"); },
     "open-w": function () { closeSheet(); openWords(); },
     "open-lv": function () { closeSheet(); if (window.CVL) window.CVL.open(); else toast("levels.js ഫയൽ GitHub-ൽ ഇല്ല"); },
+    "tab-learn": function () { window.scrollTo({ top: 0, behavior: "smooth" }); },
     "lv-board": function () { if (window.CVL) window.CVL.board(); else toast("levels.js ഫയൽ GitHub-ൽ ഇല്ല"); },
     cert: function () { certScreen(); },
     "cert-dl": function () { certBlob(function (b) { if (!b) return toast("സർട്ടിഫിക്കറ്റ് ഉണ്ടാക്കാൻ പറ്റിയില്ല"); var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "CV-Arabic-Certificate.png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); toast("ഡൗൺലോഡ് ചെയ്തു ✓"); }); },

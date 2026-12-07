@@ -258,3 +258,20 @@ h2{font-size:1.3rem;margin:18px 0 10px;color:var(--teal2)}
 .hbtns{display:flex;gap:8px}
 .wcard.lvc{background:linear-gradient(135deg,#e6f6f2,#d3efe8);border-color:var(--teal3)}
 .wcard.lvc.done{background:linear-gradient(135deg,#fff3c4,#ffd166);border-color:var(--gold)}
+
+/* ലെവൽ ഗെയിം ബാനർ + ടാബ് ബാർ */
+.pill{border:0;border-radius:999px;background:var(--gold);color:#3a2500;font-weight:800;font-family:inherit;font-size:.9rem;padding:8px 14px;box-shadow:0 3px 0 var(--gold2)}
+.lvban{display:flex;align-items:center;gap:12px;width:100%;margin:16px 0 4px;padding:14px;text-align:left;border:0;border-radius:22px;color:#fff;background:linear-gradient(120deg,#ef5b4c,#f4a300 55%,#14a38b);box-shadow:0 8px 20px rgba(239,91,76,.35);animation:lvPulse 2.2s ease-in-out infinite}
+@keyframes lvPulse{50%{transform:scale(1.025);box-shadow:0 12px 26px rgba(239,91,76,.5)}}
+.lvb-ic{flex:none;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:1.8rem}
+.lvb-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.lvb-tx b{font-family:"Baloo Chettan 2",sans-serif;font-size:1.2rem;font-weight:800}
+.lvb-tx small{font-size:.8rem;opacity:.95}.lvb-tx em{font-style:normal;font-weight:700;font-size:.85rem;margin-top:2px}
+.lvb-go{flex:none;background:#fff;color:#c2410c;font-weight:800;border-radius:999px;padding:8px 12px;font-size:.9rem}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,253,247,.96);border-top:2px solid var(--line);box-shadow:0 -6px 18px rgba(48,40,10,.10);backdrop-filter:blur(8px)}
+.tab{flex:1;max-width:190px;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;border-radius:14px;background:transparent;color:var(--mut);font-family:inherit;font-weight:700;font-size:.78rem;padding:6px 4px}
+.tab i{font-style:normal;font-size:1.35rem;line-height:1.2}
+.tab.on{background:#e4f3ef;color:var(--teal2)}
+.tab.hot{background:linear-gradient(135deg,#ef5b4c,#f4a300);color:#fff;box-shadow:0 3px 0 #c2410c}
+.wrap{padding-bottom:96px}
+@media (prefers-reduced-motion:reduce){.lvban{animation:none}}
