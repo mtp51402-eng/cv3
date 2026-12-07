@@ -273,5 +273,4 @@ h2{font-size:1.3rem;margin:18px 0 10px;color:var(--teal2)}
 .tab i{font-style:normal;font-size:1.35rem;line-height:1.2}
 .tab.on{background:#e4f3ef;color:var(--teal2)}
 .tab.hot{background:linear-gradient(135deg,#ef5b4c,#f4a300);color:#fff;box-shadow:0 3px 0 #c2410c}
-.wrap{padding-bottom:96px}
 @media (prefers-reduced-motion:reduce){.lvban{animation:none}}

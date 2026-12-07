@@ -171,7 +171,7 @@
       '</header><main class="wrap">' + lvBanner() + '<h2>അറബി അക്ഷരമാല</h2><div class="grid" dir="rtl">' + tilesFor("ar") + "</div>" +
       '<h2>അറബി മലയാളം അക്ഷരങ്ങൾ</h2><p class="sub">മലയാള ശബ്ദങ്ങൾ അറബി അക്ഷരങ്ങളിൽ. ഓരോന്നിലും എ, ഒ അടയാളങ്ങളും സ്വരങ്ങളും പഠിക്കാം.</p><div class="grid" dir="rtl">' + tilesFor("am") + "</div>" +
       '<h2>മലയാള വാക്കുകൾ</h2><button type="button" class="wcard' + (S.wDone ? " done" : "") + '" data-act="open-w"><span class="ml">കല · മഴ · തേൻ</span><small>മലയാള വാക്ക് അറബി മലയാളത്തിൽ എഴുതാം</small>' + (S.wDone ? '<b class="star y">★</b>' : "") + "</button>" +
-      '<h2>സർട്ടിഫിക്കറ്റ്</h2>' + certCard() + '<p class="note">ഇഷ്ടമുള്ള അക്ഷരം തിരഞ്ഞെടുത്ത് പഠിക്കാം. <b class="star y inl">★</b> മഞ്ഞ നക്ഷത്രം = കളിച്ച് പൂർത്തിയാക്കി (“അറിയാം” ഒഴിവാക്കിയവയ്ക്ക് നക്ഷത്രം ഇല്ല). <b class="star r inl">★</b> ചുവപ്പ് നക്ഷത്രം = അവസാനം കളിച്ചത്.</p></main>' + tabBar();
+      '<h2>സർട്ടിഫിക്കറ്റ്</h2>' + certCard() + '<p class="note">ഇഷ്ടമുള്ള അക്ഷരം തിരഞ്ഞെടുത്ത് പഠിക്കാം. <b class="star y inl">★</b> മഞ്ഞ നക്ഷത്രം = കളിച്ച് പൂർത്തിയാക്കി (“അറിയാം” ഒഴിവാക്കിയവയ്ക്ക് നക്ഷത്രം ഇല്ല). <b class="star r inl">★</b> ചുവപ്പ് നക്ഷത്രം = അവസാനം കളിച്ചത്.</p></main>';
   }
 
     function settings() {
@@ -740,16 +740,13 @@
 
   /* ---------- സർട്ടിഫിക്കറ്റ് ---------- */
   var certReady = function () { return doneCount("am") >= AM.length && !!S.wDone; };
-  function tabBar() {
-    return '<nav class="tabs" aria-label="മെനു"><button type="button" class="tab on" data-act="tab-learn"><i>📚</i><span>പഠിക്കാം</span></button><button type="button" class="tab hot" data-act="open-lv"><i>🎮</i><span>ലെവൽ ഗെയിം</span></button><button type="button" class="tab" data-act="lv-board"><i>🏆</i><span>ലീഡർബോർഡ്</span></button></nav>';
-  }
   function lvBanner() {
     var sm = window.CVL ? window.CVL.summary() : { done: 0, total: 12, pts: 0 };
-    return '<button type="button" class="lvban" data-act="open-lv"><span class="lvb-ic">🏁</span><span class="lvb-tx"><b>ലെവൽ ഗെയിം &amp; മത്സരം</b><small>12 ലെവൽ • കോഡ് വച്ച് കൂട്ടുകാരുമായി മത്സരിക്കാം</small><em>ലെവൽ ' + sm.done + "/" + sm.total + (sm.pts ? " • ⭐ " + sm.pts : "") + '</em></span><span class="lvb-go">കളിക്കാം ▸</span></button>';
+    return '<button type="button" class="lvban" data-act="open-lv"><span class="lvb-ic">🏁</span><span class="lvb-tx"><b>ലെവൽ ഗെയിം &amp; മത്സരം</b><small>12 ലെവൽ • ഇഷ്ടമുള്ള കോഡ് ഉണ്ടാക്കി കൂട്ടുകാരുമായി മത്സരിക്കാം</small><em>ലെവൽ ' + sm.done + "/" + sm.total + (sm.pts ? " • ⭐ " + sm.pts : "") + '</em></span><span class="lvb-go">കളിക്കാം ▸</span></button>';
   }
   function lvCard() {
     var sm = window.CVL ? window.CVL.summary() : { done: 0, total: 12, pts: 0 };
-    return '<h2>ലെവൽ ഗെയിമും മത്സരവും</h2><button type="button" class="wcard lvc' + (sm.done >= sm.total ? " done" : "") + '" data-act="open-lv"><span class="ml">🏁 12 ലെവൽ • കോഡ് വച്ച് മത്സരിക്കാം</span><small>ഹറക്കത്ത്, മദ്ദ്, ശദ്ദ്, വാക്കുകൾ, കൂട്ടിയെഴുത്ത് • ലെവൽ ' + sm.done + "/" + sm.total + (sm.pts ? " • ⭐ " + sm.pts : "") + " • ലീഡർബോർഡ്, സർട്ടിഫിക്കറ്റ്</small></button>";
+    return '<h2>ലെവൽ ഗെയിമും മത്സരവും</h2><button type="button" class="wcard lvc' + (sm.done >= sm.total ? " done" : "") + '" data-act="open-lv"><span class="ml">🏁 12 ലെവൽ • ഇഷ്ടമുള്ള കോഡ് ഉണ്ടാക്കി മത്സരിക്കാം</span><small>ഹറക്കത്ത്, മദ്ദ്, ശദ്ദ്, വാക്കുകൾ, കൂട്ടിയെഴുത്ത് • ലെവൽ ' + sm.done + "/" + sm.total + (sm.pts ? " • ⭐ " + sm.pts : "") + " • ലീഡർബോർഡ്, സർട്ടിഫിക്കറ്റ്</small></button>";
   }
   function certCard() {
     var d = doneCount("am");

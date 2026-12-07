@@ -1,6 +1,6 @@
 /* Service worker — ഓഫ്‌ലൈനിലും പ്രവർത്തിക്കാൻ ആപ്പ് ഫയലുകൾ സൂക്ഷിക്കുന്നു. */
 const VERSION = "cva-v1.7.1";
-const SHELL = ["./", "./index.html", "./styles.css?v=26", "./data.js", "./amdata.js", "./app.js?v=29", "./levels.js?v=3", "./manifest.webmanifest",
+const SHELL = ["./", "./index.html", "./styles.css?v=27", "./data.js", "./amdata.js", "./app.js?v=30", "./levels.js?v=3", "./manifest.webmanifest",
   "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
