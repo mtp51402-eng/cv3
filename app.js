@@ -171,6 +171,7 @@
       '</header><main class="wrap">' + lvBanner() + '<h2>അറബി അക്ഷരമാല</h2><div class="grid" dir="rtl">' + tilesFor("ar") + "</div>" +
       '<h2>അറബി മലയാളം അക്ഷരങ്ങൾ</h2><p class="sub">മലയാള ശബ്ദങ്ങൾ അറബി അക്ഷരങ്ങളിൽ. ഓരോന്നിലും എ, ഒ അടയാളങ്ങളും സ്വരങ്ങളും പഠിക്കാം.</p><div class="grid" dir="rtl">' + tilesFor("am") + "</div>" +
       '<h2>മലയാള വാക്കുകൾ</h2><button type="button" class="wcard' + (S.wDone ? " done" : "") + '" data-act="open-w"><span class="ml">കല · മഴ · തേൻ</span><small>മലയാള വാക്ക് അറബി മലയാളത്തിൽ എഴുതാം</small>' + (S.wDone ? '<b class="star y">★</b>' : "") + "</button>" +
+      '<h2>ഡിക്റ്റേഷൻ</h2><button type="button" class="wcard dcard" data-act="open-dict"><span class="ml">ഡിക്റ്റേഷൻ</span><small>ഇഷ്ടമുള്ള അക്ഷരങ്ങൾ തിരഞ്ഞെടുത്ത് ക്രമപ്പെടുത്താം • വിരൽ കൊണ്ട് എഴുതാം</small></button>' +
       '<h2>സർട്ടിഫിക്കറ്റ്</h2>' + certCard() + '<p class="note">ഇഷ്ടമുള്ള അക്ഷരം തിരഞ്ഞെടുത്ത് പഠിക്കാം. <b class="star y inl">★</b> മഞ്ഞ നക്ഷത്രം = കളിച്ച് പൂർത്തിയാക്കി (“അറിയാം” ഒഴിവാക്കിയവയ്ക്ക് നക്ഷത്രം ഇല്ല). <b class="star r inl">★</b> ചുവപ്പ് നക്ഷത്രം = അവസാനം കളിച്ചത്.</p></main>';
   }
 
@@ -551,8 +552,8 @@
     i: { n: "കസ്ർ", sg: "ി" }, I: { n: "കസ്ർ + യാഅ്", sg: "ീ" }, u: { n: "ളമ്മ്", sg: "ു" }, U: { n: "ളമ്മ് + വാവ്", sg: "ൂ" },
     e: { n: "എ-അടയാളം", sg: "െ" }, E: { n: "എ-അടയാളം + യാഅ്", sg: "േ" }, o: { n: "ഒ-അടയാളം", sg: "ൊ" }, O: { n: "ഒ-അടയാളം + വാവ്", sg: "ോ" }
   };
-  var MKC = { a: "َ", i: "ِ", u: "ُ" };
-  var MKN = { a: "ഫത്ഹ്", i: "കസ്ർ", u: "ളമ്മ്", e: "എ", o: "ഒ" };
+  var MKC = { a: "َ", i: "ِ", u: "ُ", s: "ْ" };
+  var MKN = { a: "ഫത്ഹ്", i: "കസ്ർ", u: "ളമ്മ്", e: "എ", o: "ഒ", s: "സുകൂൻ" };
   var COUNTER = { a: "A", A: "a", i: "I", I: "i", u: "U", U: "u", e: "E", E: "e", o: "O", O: "o", "-": "a" };
   var mlSyl = function (l, v) { return l.ml + VOW[v].sg; };
   function amCells(c, v) {
@@ -591,7 +592,7 @@
     }
     return out;
   }
-  var wordCells = function (sy) { var cells = []; sy.forEach(function (s) { cells = cells.concat(amCells(s.c, s.v)); }); return cells; };
+  var wordCells = function (sy) { var cells = []; sy.forEach(function (s) { cells = cells.concat(amCells(s.c, s.v)); }); if (sy.length && sy[sy.length - 1].v === "-" && cells.length) cells[cells.length - 1].m = ["s"]; return cells; };
   var ALLV = ["-", "a", "i", "u", "e", "o", "A", "I", "U", "E", "O"];
 
   function amChartCard(l) {
@@ -649,7 +650,7 @@
         '<div class="row2"><button type="button" class="btn ghost sm" data-act="key-del">⌫ മായ്ക്കുക</button><button type="button" class="btn gold" data-act="key-check">പരിശോധിക്കുക</button></div><div class="fb" id="fb" hidden></div></div></main>';
       journey($(".meter"), g.score, g.need);
     }
-    function slot() { var sl = $("#slot"); sl.innerHTML = cells.length ? cellsHtml(cells) : "&nbsp;"; sl.classList.remove("pop"); void sl.offsetWidth; sl.classList.add("pop"); }
+    function slot() { var sl = $("#slot"); sl.innerHTML = cells.length ? '<span class="sw">' + cellsHtml(cells) + "</span>" : "&nbsp;"; sl.classList.remove("pop"); void sl.offsetWidth; sl.classList.add("pop"); }
     g.keyAdd = function (v, m) {
       if (g.lock) return;
       if (m) { if (!cells.length) return toast("ആദ്യം അക്ഷരം തൊടുക"); var last = cells[cells.length - 1]; if (last.m.indexOf(m) < 0) last.m.push(m); }
@@ -703,7 +704,7 @@
       var need = []; cells.forEach(function (x) { if (need.indexOf(x.c) < 0) need.push(x.c); });
       var letters = shuffle(need.concat(["ا", "و", "ي"]).concat(shuffle(ALL).slice(0, 3)).filter(function (x, i, a) { return a.indexOf(x) === i; })).slice(0, 14);
       need.forEach(function (x) { if (letters.indexOf(x) < 0) letters.push(x); });
-      return { prompt: '<span class="mlbig">' + ml + "</span> അറബി മലയാളത്തിൽ എഴുതുക", sub: "അക്ഷരം തൊട്ട ശേഷം അതിന്റെ അടയാളം തൊടുക. ആ/ഈ/ഊ/ഏ/ഓ ആണെങ്കിൽ അലിഫ്/യാഅ്/വാവ് ചേർക്കുക.", letters: letters, marks: ["a", "i", "u", "e", "o"], exp: cells };
+      return { prompt: '<span class="mlbig">' + ml + "</span> അറബി മലയാളത്തിൽ എഴുതുക", sub: "അക്ഷരം തൊട്ട ശേഷം അതിന്റെ അടയാളം തൊടുക. ആ/ഈ/ഊ/ഏ/ഓ ആണെങ്കിൽ അലിഫ്/യാഅ്/വാവ് ചേർക്കുക. വാക്കിന്റെ അവസാനം സ്വരമില്ലാത്ത അക്ഷരത്തിന് സുകൂൻ തൊടുക.", letters: letters, marks: ["a", "i", "u", "e", "o", "s"], exp: cells };
     } });
   }
 
@@ -821,6 +822,7 @@
     home: home, settings: settings, close: closeSheet,
     open: function (el) { closeSheet(); openLetter(Number(el.dataset.i), el.dataset.t || "ar"); },
     "open-w": function () { closeSheet(); openWords(); },
+    "open-dict": function () { if (window.CVD) window.CVD.open(); else toast("dictation.js ഫയൽ GitHub-ൽ ഇല്ല"); },
     "open-lv": function () { closeSheet(); if (window.CVL) window.CVL.open(); else toast("levels.js ഫയൽ GitHub-ൽ ഇല്ല"); },
     "tab-learn": function () { window.scrollTo({ top: 0, behavior: "smooth" }); },
     "lv-board": function () { if (window.CVL) window.CVL.board(); else toast("levels.js ഫയൽ GitHub-ൽ ഇല്ല"); },
